@@ -1759,6 +1759,8 @@ code {
 
 @media print {
   .navbar,
+  .hero-section,
+  #diagnostic-workspace > .container > .section-header,
   .upload-card,
   #supported-crops,
   #about-project,

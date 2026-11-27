@@ -586,8 +586,6 @@ function setupUploadAndCamera() {
   const cameraBtn = byId("btn-camera");
   const snapBtn = byId("btn-snap-photo");
   const closeCamBtn = byId("btn-close-camera");
-  const copyReportBtn = byId("btn-copy-report");
-  const downloadReportBtn = byId("btn-download-report");
   const printBtn = byId("btn-print-report");
 
   if (browseBtn && fileInput) {
@@ -711,14 +709,6 @@ function setupUploadAndCamera() {
     closeCamBtn.addEventListener("click", stopCameraStream);
   }
 
-  if (copyReportBtn) {
-    copyReportBtn.addEventListener("click", copyAdvisoryReport);
-  }
-
-  if (downloadReportBtn) {
-    downloadReportBtn.addEventListener("click", downloadAdvisoryReport);
-  }
-
   if (printBtn) {
     printBtn.addEventListener("click", handlePrintReport);
   }
@@ -799,30 +789,6 @@ function collectAdvisoryPayloadForExport() {
   };
 }
 
-function buildAdvisoryPlainText(report) {
-  const sec = (title, items) =>
-    `${title}:\n` + (items.length ? items.map((x) => `  - ${x}`).join("\n") : "  - N/A");
-  return [
-    "AgriCure AI - Crop Disease Advisory Report",
-    `Generated: ${report.generatedAt}`,
-    `Uploaded Image: ${report.fileName}`,
-    `Crop: ${report.crop} | Condition: ${report.condition}${report.scientificName ? ` (${report.scientificName})` : ""}`,
-    `Status: ${report.isHealthy ? "Healthy" : "Diseased"} | Severity: ${report.severity} | Pathogen: ${report.pathogen}`,
-    `Confidence: ${report.confidencePct}%${report.reliability ? ` (${report.reliability})` : ""}`,
-    `Top 3 Candidates: ${report.top3.join(" | ")}`,
-    report.summary ? `\nSummary: ${report.summary}` : "",
-    `\n${sec("Disease Symptoms", report.symptoms)}`,
-    `\n${sec("Disease Advisory & Management", report.management)}`,
-    `\n${sec("Non-Chemical & Biological Options", report.organic)}`,
-    `\n${sec("Safe Crop Protection Guidance", report.chemical)}`,
-    `\n${sec("Prevention Recommendations", report.prevention)}`,
-    `\n${sec("When to Consult an Agricultural Expert", report.consultExpert)}`,
-    `\nPreliminary Prediction Disclaimer: ${report.disclaimer}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-}
-
 function buildAdvisoryHtmlDocument(report) {
   const listHtml = (items) =>
     items.length
@@ -899,41 +865,6 @@ function downloadAdvisoryReport() {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
   setReportActionNote(`Saved HTML report (${fileName}). Open it in Chrome/Edge to print or save as PDF.`);
   return true;
-}
-
-async function copyAdvisoryReport() {
-  const report = collectAdvisoryPayloadForExport();
-  if (!report) {
-    setReportActionNote("Run Predict Disease on a leaf image first to copy a report.", true);
-    return;
-  }
-  const text = buildAdvisoryPlainText(report);
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      throw new Error("Clipboard API unavailable");
-    }
-    setReportActionNote("Copied complete disease advisory report to clipboard.");
-  } catch (_) {
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      setReportActionNote(
-        ok ? "Copied complete disease advisory report to clipboard." : "Could not access clipboard in this preview.",
-        !ok
-      );
-    } catch (e) {
-      setReportActionNote(`Copy failed: ${e.message}`, true);
-    }
-  }
 }
 
 function handlePrintReport() {
