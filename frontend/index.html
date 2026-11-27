@@ -1,249 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Crop Disease Detection & Advisory System</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriCure AI — AI-Enabled Crop Disease Detection & Advisory System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803D' stroke-width='2'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <!-- Top Navigation Bar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-brand">
-                <span class="brand-icon">🌱</span>
-                <span class="brand-text">AgriGuard <span class="brand-badge">AI</span></span>
-            </a>
-            <nav class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#detection" class="nav-link">Disease Detection</a>
-                <a href="#classes" class="nav-link">Supported Crops</a>
-                <a href="#about" class="nav-link">About Project</a>
-                <a href="/docs" target="_blank" class="nav-link api-btn">API Docs ↗</a>
-            </nav>
-            <div class="backend-pill" id="backendStatus">
-                <span class="status-dot pulsing"></span>
-                <span class="status-text">Checking API...</span>
-            </div>
+  <!-- Professional Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="AgriCure AI Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
         </div>
-    </header>
+        <div class="brand-text">
+          <span class="brand-title">AgriCure <span class="brand-accent">AI</span></span>
+          <span class="brand-subtitle">Crop Disease Detection &amp; Advisory</span>
+        </div>
+      </a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-badge">Deep Learning • MobileNetV2 Architecture</div>
-            <h1 class="hero-title">Intelligent Crop Disease Detection & Advisory</h1>
-            <p class="hero-subtitle">
-                Protect your harvest with precision AI. Upload high-resolution leaf photographs of Tomato, Potato, or Pepper crops to receive instant pathological identification and agronomist-verified management advisories.
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-tab="tab-diagnostics">Diagnostics</button>
+        <button type="button" class="nav-btn" data-tab="tab-knowledge">Encyclopedia</button>
+        <button type="button" class="nav-btn" data-tab="tab-analytics">Model Metrics</button>
+        <button type="button" class="nav-btn" data-tab="tab-dataset">Dataset</button>
+        <a href="#supported-crops" class="nav-anchor" data-jump-tab="tab-diagnostics">Crops</a>
+        <a href="#about-project" class="nav-anchor" data-jump-tab="tab-diagnostics">About</a>
+      </nav>
+
+      <div class="system-status status-checking" id="system-status-badge" title="Live FastAPI & MobileNetV2 health status">
+        <span class="status-dot"></span>
+        <span class="status-label" id="system-status-label">Checking Backend...</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-content">
+
+    <!-- Backend Offline / Model Warning Banner -->
+    <div class="container">
+      <div class="alert-banner alert-warning hidden" id="model-warning-banner" role="status">
+        <div class="alert-icon" aria-hidden="true">!</div>
+        <div class="alert-body">
+          <strong>Backend Notice:</strong>
+          <span id="model-warning-text">Checking FastAPI backend and trained MobileNetV2 model availability...</span>
+        </div>
+      </div>
+
+      <div class="alert-banner alert-error hidden" id="error-banner" role="alert">
+        <div class="alert-icon" aria-hidden="true">!</div>
+        <div class="alert-body">
+          <strong>Request Error:</strong>
+          <span id="error-banner-text"></span>
+        </div>
+        <button type="button" class="alert-close" id="btn-close-error" aria-label="Dismiss error">&times;</button>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: DIAGNOSTICS, HERO, CROPS, ABOUT & TECH STACK              -->
+    <!-- ================================================================ -->
+    <section id="tab-diagnostics" class="tab-pane active">
+
+      <!-- Hero Section + Project Introduction -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-dot"></span>
+              Final-Year Engineering Project &bull; MobileNetV2 &amp; FastAPI
+            </div>
+            <h1 class="hero-title">AI-Enabled Crop Disease Detection and Advisory System</h1>
+            <p class="hero-intro">
+              An intelligent precision-agriculture web platform that classifies leaf diseases across
+              <strong>Tomato</strong>, <strong>Potato</strong>, and <strong>Bell Pepper</strong> (15 classes)
+              using deep transfer learning, returning calibrated confidence scores, visible symptoms,
+              prevention steps, and safe agronomic management advice in seconds.
             </p>
             <div class="hero-actions">
-                <a href="#detection" class="btn btn-primary">
-                    <span>Scan Leaf Image</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#classes" class="btn btn-secondary">Explore 15 Classes</a>
+              <a href="#diagnostic-workspace" class="btn btn-primary">Start Leaf Diagnosis</a>
+              <button type="button" class="btn btn-outline" id="btn-hero-encyclopedia">Explore 15 Disease Advisories</button>
             </div>
+          </div>
 
-            <!-- Key Metric Counters -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">15</div>
-                    <div class="stat-label">Crop & Disease Classes</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">20,625</div>
-                    <div class="stat-label">Verified Dataset Images</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">84.7%</div>
-                    <div class="stat-label">Test Set Accuracy</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">&lt; 150 ms</div>
-                    <div class="stat-label">Inference Latency</div>
-                </div>
+          <aside class="hero-summary-card" aria-label="Live System Overview">
+            <h2 class="summary-heading">Live System Snapshot</h2>
+            <div class="snapshot-grid">
+              <div class="snapshot-item">
+                <span class="snapshot-label">Target Crops</span>
+                <strong class="snapshot-value" id="hero-crops-count">--</strong>
+                <span class="snapshot-sub">Tomato, Potato, Bell Pepper</span>
+              </div>
+              <div class="snapshot-item">
+                <span class="snapshot-label">Disease Classes</span>
+                <strong class="snapshot-value" id="hero-classes-count">--</strong>
+                <span class="snapshot-sub">Diseased &amp; healthy leaves</span>
+              </div>
+              <div class="snapshot-item">
+                <span class="snapshot-label">Test Accuracy</span>
+                <strong class="snapshot-value text-green" id="hero-test-acc">--</strong>
+                <span class="snapshot-sub">Held-out 15% test split</span>
+              </div>
+              <div class="snapshot-item">
+                <span class="snapshot-label">Clean Dataset</span>
+                <strong class="snapshot-value" id="hero-dataset-count">--</strong>
+                <span class="snapshot-sub">Deduplicated 224&times;224 RGB</span>
+              </div>
             </div>
+            <div class="snapshot-foot">
+              <span>Inference Backbone: <code>MobileNetV2 (224&times;224)</code></span>
+              <a href="/docs" target="_blank" rel="noopener">API Docs &rarr;</a>
+            </div>
+          </aside>
         </div>
-    </section>
+      </section>
 
-    <!-- Disease Detection Section -->
-    <section id="detection" class="section detection-section">
+      <!-- Diagnostic Upload & Prediction Workspace -->
+      <section id="diagnostic-workspace" class="section-block">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">DIAGNOSTIC WORKFLOW</span>
-                <h2 class="section-title">Upload Leaf Image for Diagnosis</h2>
-                <p class="section-desc">Upload a clear photo of an individual leaf under natural lighting for optimal diagnostic accuracy.</p>
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Real-Time Inference</span>
+              <h2 class="section-title">Leaf Disease Prediction &amp; Advisory</h2>
+              <p class="section-desc">Upload a clear photograph of a single crop leaf. Images are validated, converted to RGB, resized to <code>224&times;224</code>, and analyzed by the trained MobileNetV2 model via <code>POST /predict</code>.</p>
             </div>
+          </div>
 
-            <div class="detection-grid">
-                <!-- Upload & Preview Card -->
-                <div class="card upload-card">
-                    <div class="drop-zone" id="dropZone">
-                        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
-                        <div class="drop-zone-prompt" id="dropPrompt">
-                            <div class="upload-icon-circle">
-                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            </div>
-                            <h3>Drag & Drop Leaf Photograph</h3>
-                            <p>or <button type="button" class="browse-btn" id="browseBtn">browse local files</button></p>
-                            <span class="file-hint">Supports JPG, PNG, WEBP (Max 10 MB)</span>
-                        </div>
+          <div class="diagnostic-grid">
+            <!-- Left Column: Drag-and-Drop Upload & Preview -->
+            <div class="card upload-card">
+              <div class="card-header">
+                <h3 class="card-title">1. Upload Leaf Image</h3>
+                <span class="pill-tag">JPG, PNG, WEBP, BMP &bull; Max 15 MB</span>
+              </div>
 
-                        <!-- Image Preview -->
-                        <div class="preview-container" id="previewContainer" style="display: none;">
-                            <img id="imagePreview" alt="Uploaded Leaf Preview" class="preview-img">
-                            <div class="preview-overlay">
-                                <button type="button" class="btn-clear" id="clearBtn" title="Remove image">✕</button>
-                            </div>
-                            <div class="file-meta" id="fileMeta"></div>
-                        </div>
-                    </div>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload leaf image by clicking or dragging and dropping">
+                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp" class="file-input-hidden">
 
-                    <div class="upload-actions">
-                        <button type="button" class="btn btn-predict" id="predictBtn" disabled>
-                            <span class="btn-text">Diagnose Leaf Disease</span>
-                            <div class="spinner" id="btnSpinner" style="display: none;"></div>
-                        </button>
-                    </div>
-
-                    <!-- Error Alert -->
-                    <div class="alert alert-error" id="errorAlert" style="display: none;">
-                        <span class="alert-icon">⚠️</span>
-                        <div class="alert-content" id="errorMsg"></div>
-                    </div>
+                <div class="dropzone-empty" id="dropzone-empty">
+                  <div class="dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <h4 class="dropzone-title">Drag &amp; drop a leaf photo here</h4>
+                  <p class="dropzone-sub">or choose an image file from your computer or camera</p>
+                  <div class="dropzone-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-browse">Browse Image</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-camera">Use Camera</button>
+                  </div>
                 </div>
 
-                <!-- Prediction Results Card -->
-                <div class="card result-card" id="resultCard">
-                    <!-- Placeholder State -->
-                    <div class="result-placeholder" id="resultPlaceholder">
-                        <div class="placeholder-icon">🔬</div>
-                        <h3>Awaiting Leaf Diagnosis</h3>
-                        <p>Upload a leaf photograph and click "Diagnose Leaf Disease" to view real-time AI classification and treatment advisory.</p>
+                <div class="dropzone-preview hidden" id="dropzone-preview">
+                  <img id="preview-image" src="" alt="Selected crop leaf preview">
+                  <div class="loading-overlay hidden" id="loading-overlay" aria-live="polite">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p class="loading-title">Analyzing Leaf with MobileNetV2...</p>
+                    <span class="loading-sub">Preprocessing RGB &rarr; 224&times;224 &rarr; Running inference</span>
+                  </div>
+                  <div class="preview-overlay">
+                    <div class="preview-meta">
+                      <span id="preview-filename">leaf_sample.jpg</span>
+                      <span id="preview-filesize">0 KB</span>
                     </div>
-
-                    <!-- Live Results View -->
-                    <div class="result-content" id="resultContent" style="display: none;">
-                        <div class="result-header">
-                            <div>
-                                <span class="result-kicker">PREDICTED PRIMARY DIAGNOSIS</span>
-                                <h3 class="predicted-disease" id="resDiseaseName">Early Blight</h3>
-                                <div class="crop-badge-row">
-                                    <span class="badge badge-crop" id="resCropName">Tomato</span>
-                                    <span class="badge" id="resHealthStatus">Diseased</span>
-                                </div>
-                            </div>
-                            <div class="confidence-circle" id="resConfidenceCircle">
-                                <span class="confidence-val" id="resConfidenceVal">94.5%</span>
-                                <span class="confidence-sub">Confidence</span>
-                            </div>
-                        </div>
-
-                        <!-- Top 3 Probability Distribution -->
-                        <div class="top-predictions-box">
-                            <h4 class="box-title">Top-3 Confidence Distribution</h4>
-                            <div class="prediction-bars" id="topPredictionsList"></div>
-                        </div>
-
-                        <!-- Agronomic Advisory Accordion -->
-                        <div class="advisory-box">
-                            <h4 class="box-title">Agronomic Management Advisory</h4>
-                            
-                            <div class="advisory-item">
-                                <div class="advisory-label">🔍 Observed Symptoms:</div>
-                                <ul class="advisory-list" id="advSymptoms"></ul>
-                            </div>
-
-                            <div class="advisory-item">
-                                <div class="advisory-label">🛡️ Cultural & Biological Prevention:</div>
-                                <ul class="advisory-list" id="advPrevention"></ul>
-                            </div>
-
-                            <div class="advisory-item">
-                                <div class="advisory-label">💊 Integrated Pest Management:</div>
-                                <ul class="advisory-list" id="advManagement"></ul>
-                            </div>
-
-                            <div class="advisory-disclaimer" id="advDisclaimer"></div>
-                        </div>
-                    </div>
+                    <button type="button" class="btn-remove" id="btn-remove-image" title="Remove selected image" aria-label="Remove selected image">&times;</button>
+                  </div>
                 </div>
+              </div>
+
+              <div class="upload-footer">
+                <button type="button" class="btn btn-primary btn-block" id="btn-analyze" disabled>
+                  <span id="btn-analyze-label">Predict Disease</span>
+                </button>
+                <p class="upload-hint">Tip: Use good natural lighting and center one leaf against a plain background for best accuracy.</p>
+              </div>
             </div>
+
+            <!-- Right Column: Prediction Result Card & Advisory -->
+            <div class="card result-card" id="results-card">
+              <div class="result-placeholder" id="result-placeholder">
+                <div class="placeholder-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+                <h3>Ready for Leaf Inspection</h3>
+                <p>Select or drop a Tomato, Potato, or Bell Pepper leaf image on the left and click <strong>Predict Disease</strong> to view real MobileNetV2 results and structured agronomic advice.</p>
+              </div>
+
+              <div class="result-content hidden" id="result-content">
+                <!-- Primary Prediction Header -->
+                <div class="diagnosis-header">
+                  <div class="header-badges">
+                    <span class="badge badge-crop" id="badge-crop">--</span>
+                    <span class="badge" id="badge-status">--</span>
+                    <span class="badge" id="badge-severity">--</span>
+                    <span class="badge badge-neutral" id="badge-pathogen">--</span>
+                  </div>
+                  <div class="diagnosis-title-row">
+                    <div>
+                      <h3 class="diagnosis-name" id="result-condition-name">--</h3>
+                      <div class="diagnosis-scientific" id="result-scientific-name">--</div>
+                    </div>
+                  </div>
+                  <p class="diagnosis-desc" id="result-short-description"></p>
+
+                  <div class="confidence-box">
+                    <div class="confidence-header">
+                      <span class="confidence-label">Prediction Confidence</span>
+                      <span class="confidence-value" id="result-confidence-val">--%</span>
+                    </div>
+                    <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidence-progressbar">
+                      <div class="progress-bar-fill" id="result-confidence-bar" style="width: 0%;"></div>
+                    </div>
+                    <div class="confidence-footer">
+                      <span class="reliability-tag" id="result-reliability">--</span>
+                      <span class="model-tag">Model: MobileNetV2 (224&times;224 RGB)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Top 3 Predictions -->
+                <div class="result-section">
+                  <h4 class="result-section-title">Top 3 Predictions</h4>
+                  <div class="predictions-list" id="predictions-list"></div>
+                </div>
+
+                <!-- Structured Disease Symptoms, Management Advisory & Prevention -->
+                <div class="advisory-sections">
+                  <div class="advisory-block">
+                    <h4 class="advisory-block-title"><span class="dot dot-amber"></span> Disease Symptoms</h4>
+                    <ul class="advisory-list" id="list-symptoms"></ul>
+                  </div>
+
+                  <div class="advisory-block">
+                    <h4 class="advisory-block-title"><span class="dot dot-blue"></span> Disease Advisory &amp; Management</h4>
+                    <ul class="advisory-list" id="list-immediate-actions"></ul>
+                    <div class="guidance-split">
+                      <div class="guidance-card">
+                        <h5>Non-Chemical &amp; Biological Options</h5>
+                        <ul class="advisory-list" id="list-organic-control"></ul>
+                      </div>
+                      <div class="guidance-card">
+                        <h5>Safe Crop Protection Guidance</h5>
+                        <ul class="advisory-list" id="list-chemical-control"></ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="advisory-block">
+                    <h4 class="advisory-block-title"><span class="dot dot-green"></span> Prevention Recommendations</h4>
+                    <ul class="advisory-list" id="list-prevention"></ul>
+                  </div>
+
+                  <div class="advisory-block">
+                    <h4 class="advisory-block-title"><span class="dot dot-red"></span> When to Consult an Agricultural Expert</h4>
+                    <ul class="advisory-list" id="list-consult-expert"></ul>
+                  </div>
+                </div>
+
+                <div class="disclaimer-box" id="advisory-disclaimer-box">
+                  <strong>Preliminary Prediction Disclaimer:</strong>
+                  <span id="advisory-disclaimer-text">AI predictions are preliminary decision-support information only and require confirmation by an agricultural expert.</span>
+                </div>
+
+                <div class="report-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-print-report">Print / Save Advisory Report</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Supported Crops & Classes Section -->
-    <section id="classes" class="section classes-section">
+      <!-- Supported Crops Section -->
+      <section id="supported-crops" class="section-block section-tinted">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">MODEL COVERAGE</span>
-                <h2 class="section-title">Supported Agricultural Classes</h2>
-                <p class="section-desc">Trained on 15 verified classes from the PlantVillage agricultural pathology repository.</p>
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Multi-Crop Coverage</span>
+              <h2 class="section-title">Supported Crops &amp; 15 Disease Classes</h2>
+              <p class="section-desc">Live class list retrieved directly from <code>GET /classes</code> covering three major solanaceous crops.</p>
             </div>
-
-            <div class="classes-container" id="classesContainer">
-                <div class="classes-loading">Loading supported classes from backend...</div>
-            </div>
+          </div>
+          <div class="crops-grid" id="supported-crops-grid">
+            <div class="crop-card skeleton-card">Loading supported crops from backend...</div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- About Project Section -->
-    <section id="about" class="section about-section">
+      <!-- About the Project & Technology Stack -->
+      <section id="about-project" class="section-block">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">ENGINEERING OVERVIEW</span>
-                <h2 class="section-title">System Architecture & Methodology</h2>
+          <div class="about-tech-grid">
+            <div class="card info-panel">
+              <span class="section-tag">Academic Engineering Overview</span>
+              <h2 class="panel-title">About the Project</h2>
+              <p class="panel-text">
+                Plant diseases cause substantial yield and quality losses for smallholder farmers when diagnosis happens too late.
+                <strong>AgriCure AI</strong> bridges computer vision and practical agronomy in one lightweight web system.
+              </p>
+              <ul class="feature-checklist">
+                <li><strong>Cleaned &amp; Leak-Free Data:</strong> 20,639 raw PlantVillage files audited via MD5 + perceptual dHash deduplication into 20,624 clean <code>224&times;224</code> RGB images (70% Train / 15% Val / 15% Test).</li>
+                <li><strong>Two-Phase Transfer Learning:</strong> ImageNet-pretrained MobileNetV2 trained with frozen feature extraction followed by selective top-layer fine-tuning and class balancing.</li>
+                <li><strong>Responsible Advisory Engine:</strong> Matches predictions 1-to-1 with curated symptom descriptions, prevention steps, non-prescriptive management advice, and expert-escalation triggers.</li>
+              </ul>
             </div>
 
-            <div class="about-grid">
-                <div class="about-card">
-                    <div class="about-icon">🧠</div>
-                    <h3>Transfer Learning Architecture</h3>
-                    <p>
-                        Employs MobileNetV2 with inverted residual bottlenecks and depthwise separable convolutions pretrained on ImageNet. A custom classification head features GlobalAveragePooling2D, BatchNormalization, and Dropout for robust feature extraction.
-                    </p>
+            <div class="card info-panel" id="tech-stack">
+              <span class="section-tag">Architecture &amp; Tools</span>
+              <h2 class="panel-title">Technology Stack</h2>
+              <div class="stack-grid">
+                <div class="stack-item">
+                  <span class="stack-layer">Deep Learning</span>
+                  <strong>TensorFlow &amp; Keras</strong>
+                  <p>MobileNetV2 CNN backbone (`224&times;224&times;3`), GlobalAveragePooling2D, Dropout &amp; Softmax classifier.</p>
                 </div>
-
-                <div class="about-card">
-                    <div class="about-icon">📊</div>
-                    <h3>Rigorous 70:15:15 Split</h3>
-                    <p>
-                        A strict stratified 70% train, 15% validation, and 15% testing split is maintained with deterministic seed 42. Duplicate hash filtering and corrupted file removal guarantee zero test set data leakage.
-                    </p>
+                <div class="stack-item">
+                  <span class="stack-layer">Data Pipeline</span>
+                  <strong>Pillow, NumPy &amp; Scikit-learn</strong>
+                  <p>Image integrity validation, RGB normalization, MD5/dHash deduplication, and stratified splitting.</p>
                 </div>
-
-                <div class="about-card">
-                    <div class="about-icon">⚡</div>
-                    <h3>Modular FastAPI Backend</h3>
-                    <p>
-                        High-throughput asynchronous Python FastAPI service with strict MIME type validation, file payload limits, CORS security, structured health checks, and Swagger OpenAPI interactive documentation.
-                    </p>
+                <div class="stack-item">
+                  <span class="stack-layer">Backend API</span>
+                  <strong>FastAPI, Uvicorn &amp; Pydantic</strong>
+                  <p>Startup model loading, bounded file streaming, CORS configuration, and Swagger OpenAPI docs.</p>
                 </div>
+                <div class="stack-item">
+                  <span class="stack-layer">Frontend UI</span>
+                  <strong>HTML5, CSS3 &amp; Vanilla JS</strong>
+                  <p>Responsive botanical UI, Fetch API integration, live camera capture, and HTML5 Canvas charts.</p>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
+      </section>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <span class="brand-icon">🌱</span>
-                <strong>AI Crop Disease Detection and Advisory System</strong>
-            </div>
-            <p class="footer-text">
-                B.Tech CSE (AI/ML) Major Project • Developed with TensorFlow, MobileNetV2, FastAPI & Vanilla Modern Frontend.
-            </p>
-            <p class="footer-links">
-                <a href="/docs" target="_blank">Swagger Documentation</a> •
-                <a href="#detection">Disease Scanner</a> •
-                <a href="#classes">Classes Catalog</a>
-            </p>
+    <!-- ================================================================ -->
+    <!-- TAB 2: DISEASE ENCYCLOPEDIA                                      -->
+    <!-- ================================================================ -->
+    <section id="tab-knowledge" class="tab-pane">
+      <div class="container section-block">
+        <div class="pane-header">
+          <div>
+            <span class="section-tag">Agronomic Knowledge Base</span>
+            <h2 class="section-title">Crop Disease Encyclopedia</h2>
+            <p class="section-desc">Reference advisories for all 15 disease and healthy classes across Bell Pepper, Potato, and Tomato.</p>
+          </div>
+          <div class="filter-pills" id="knowledge-crop-filters">
+            <button type="button" class="filter-pill active" data-crop="all">All Crops</button>
+          </div>
         </div>
-    </footer>
 
-    <script src="/static/script.js"></script>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="knowledge-search" placeholder="Search disease, crop, scientific pathogen, or symptoms...">
+        </div>
+
+        <div class="encyclopedia-grid" id="encyclopedia-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: MODEL PERFORMANCE & ANALYTICS                             -->
+    <!-- ================================================================ -->
+    <section id="tab-analytics" class="tab-pane">
+      <div class="container section-block">
+        <div class="pane-header">
+          <div>
+            <span class="section-tag">Independent Test Evaluation</span>
+            <h2 class="section-title">MobileNetV2 Model Performance</h2>
+            <p class="section-desc" id="analytics-subtitle">Loading evaluation status from backend...</p>
+          </div>
+        </div>
+
+        <div class="alert-banner alert-warning hidden" id="analytics-pending-banner">
+          <div class="alert-icon" aria-hidden="true">!</div>
+          <div class="alert-body">
+            <strong>Evaluation Metrics Not Generated Yet:</strong>
+            <span>Run <code>model/train.py</code> and <code>model/evaluate.py</code> to view held-out test accuracy, F1-score, and confusion matrix.</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Test Top-1 Accuracy</span>
+            <strong class="kpi-val text-green" id="kpi-top1-acc">--</strong>
+            <span class="kpi-sub">Held-out 15% test split</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Test Top-3 Accuracy</span>
+            <strong class="kpi-val text-blue" id="kpi-top3-acc">--</strong>
+            <span class="kpi-sub">Top 3 candidate coverage</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Macro F1-Score</span>
+            <strong class="kpi-val text-emerald" id="kpi-macro-f1">--</strong>
+            <span class="kpi-sub">Unweighted mean across 15 classes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Macro Precision</span>
+            <strong class="kpi-val text-amber" id="kpi-precision">--</strong>
+            <span class="kpi-sub">Average precision per class</span>
+          </div>
+        </div>
+
+        <div class="plots-grid">
+          <div class="card plot-card">
+            <div class="card-header">
+              <h3 class="card-title">Test Confusion Matrix</h3>
+              <span class="pill-tag">15&times;15 Matrix</span>
+            </div>
+            <div class="plot-container">
+              <p class="plot-placeholder-text" id="cm-placeholder">Confusion matrix will appear once metrics load.</p>
+              <canvas id="canvas-confusion-matrix" class="plot-img hidden" width="660" height="580"></canvas>
+            </div>
+          </div>
+
+          <div class="card plot-card">
+            <div class="card-header">
+              <h3 class="card-title">Training &amp; Validation Curves</h3>
+              <span class="pill-tag">Accuracy &amp; Loss</span>
+            </div>
+            <div class="plot-container">
+              <p class="plot-placeholder-text" id="th-placeholder">Training curves will appear once metrics load.</p>
+              <canvas id="canvas-training-curves" class="plot-img hidden" width="640" height="420"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <h3 class="card-title">Per-Class Classification Report</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>Class Name</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>Test Support</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-table-body">
+                <tr><td colspan="5" style="text-align:center;">Waiting for evaluation metrics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: DATASET & SPLIT EXPLORER                                  -->
+    <!-- ================================================================ -->
+    <section id="tab-dataset" class="tab-pane">
+      <div class="container section-block">
+        <div class="pane-header">
+          <div>
+            <span class="section-tag">Data Engineering</span>
+            <h2 class="section-title">Prepared Dataset &amp; 70:15:15 Stratified Split</h2>
+            <p class="section-desc">Live file counts scanned from <code>dataset/raw/</code> and <code>dataset/processed/</code> (224&times;224 RGB).</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Clean Unique Images</span>
+            <strong class="kpi-val" id="ds-total-images">--</strong>
+            <span class="kpi-sub">15 classes across 3 crops</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Training Split (70%)</span>
+            <strong class="kpi-val text-green" id="ds-train-images">--</strong>
+            <span class="kpi-sub">Stratified &amp; deduplicated</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Validation Split (15%)</span>
+            <strong class="kpi-val text-blue" id="ds-val-images">--</strong>
+            <span class="kpi-sub">Checkpoint selection</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Test Split (15%)</span>
+            <strong class="kpi-val text-emerald" id="ds-test-images">--</strong>
+            <span class="kpi-sub">Held-out final evaluation</span>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <h3 class="card-title">15-Class Breakdown</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th>Class Folder</th>
+                  <th>Crop</th>
+                  <th>Raw Files</th>
+                  <th>Dups / Invalid Removed</th>
+                  <th>Clean Total</th>
+                  <th>Train / Val / Test</th>
+                </tr>
+              </thead>
+              <tbody id="dataset-table-body">
+                <tr><td colspan="6" style="text-align:center;">Loading dataset statistics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Camera Stream Modal -->
+  <div class="camera-modal hidden" id="camera-modal">
+    <div class="camera-box">
+      <div class="camera-header">
+        <h3>Live Leaf Camera Capture</h3>
+        <button type="button" class="modal-close" id="btn-close-camera" aria-label="Close camera">&times;</button>
+      </div>
+      <video id="camera-stream" autoplay playsinline></video>
+      <div class="camera-footer">
+        <button type="button" class="btn btn-primary" id="btn-snap-photo">Capture Leaf Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advisory Details Modal -->
+  <div class="modal hidden" id="advisory-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-condition-title">Disease Name</h3>
+          <span class="modal-scientific" id="modal-scientific-name">Scientific Name</span>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Professional Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">AgriCure AI</div>
+        <p class="footer-copy">Final-Year Major Project &mdash; AI-Enabled Crop Disease Detection and Advisory System across Tomato, Potato, and Bell Pepper.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/docs" target="_blank" rel="noopener">Swagger API Docs</a>
+        <a href="/health" target="_blank" rel="noopener">System Health</a>
+        <a href="/classes" target="_blank" rel="noopener">15 Classes JSON</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>MobileNetV2 Transfer Learning &bull; TensorFlow / Keras &bull; FastAPI &bull; HTML5 / CSS3 / Vanilla JS</span>
+      <span>Preliminary diagnostic decision support only &mdash; confirm critical treatments with a local agronomist.</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>

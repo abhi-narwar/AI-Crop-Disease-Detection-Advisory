@@ -1,79 +1,316 @@
 """
-FastAPI Main Application
+FastAPI Backend Entrypoint
 AI-Enabled Crop Disease Detection and Advisory System
 
-Runs the REST API backend serving:
-- GET /health
-- GET /classes
-- POST /predict
-- Mounts and serves frontend UI
-- Swagger UI at /docs
+Endpoints:
+- GET  /         : Serves the responsive frontend UI
+- GET  /health   : Service and model readiness check
+- GET  /classes  : Lists supported crops and 15 disease/healthy classes
+- POST /predict  : Predicts crop, disease, confidence %, top 3 predictions & advisory
+- GET  /advisories, /model-info, /dataset-stats : Supporting catalog & analytics endpoints
+- GET  /docs     : Interactive Swagger OpenAPI documentation
+
+Run on Windows:
+    D:\\Anaconda\\envs\\myenv\\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+or:
+    D:\\Anaconda\\envs\\myenv\\python.exe -m backend.main
 """
 
-import sys
-from pathlib import Path
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from __future__ import annotations
 
-# Setup project root in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+import logging
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.routes.health import router as health_router
-from backend.routes.classes import router as classes_router
-from backend.routes.predict import router as predict_router
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
+from backend.config import (
+    ALLOWED_CONTENT_TYPES,
+    ALLOWED_EXTENSIONS,
+    API_DESCRIPTION,
+    API_TITLE,
+    API_VERSION,
+    FRONTEND_DIR,
+    MAX_FILE_SIZE_BYTES,
+    UPLOAD_READ_CHUNK_BYTES,
+    get_cors_settings,
+)
+from backend.disease_advisory import PRELIMINARY_DISCLAIMER
+from backend.schemas import (
+    AdvisoriesResponse,
+    ClassesResponse,
+    DatasetStatsResponse,
+    ErrorResponse,
+    HealthResponse,
+    ModelInfoResponse,
+    PredictResponse,
+)
+from backend.utils import (
+    FileTooLargeError,
+    InvalidImageError,
+    ModelNotReadyError,
+    OutOfDistributionError,
+    get_dataset_stats_summary,
+    get_service,
+)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logger = logging.getLogger("CropDiseaseAPI")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Loads the trained MobileNetV2 model and metadata once at FastAPI startup."""
+    service = get_service()
+    service.try_load_model()
+    yield
+
 
 app = FastAPI(
-    title="AI-Enabled Crop Disease Detection and Advisory System API",
-    description="Deep Learning REST API for plant leaf disease classification across 15 agricultural crop classes with agronomic advisory.",
-    version="1.0.0",
+    title=API_TITLE,
+    description=API_DESCRIPTION,
+    version=API_VERSION,
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+    lifespan=lifespan,
 )
 
-# CORS configuration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app.add_middleware(CORSMiddleware, **get_cors_settings())
 
-# Include API Routers
-app.include_router(health_router)
-app.include_router(classes_router)
-app.include_router(predict_router)
-
-# Mount frontend assets
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 
-@app.get("/", response_class=HTMLResponse, tags=["Frontend UI"])
-def serve_home():
-    """Serves the frontend single-page application."""
-    index_file = FRONTEND_DIR / "index.html"
-    if index_file.exists():
-        with open(index_file, "r", encoding="utf-8") as f:
-            return HTMLResponse(content=f.read(), status_code=200)
-    return HTMLResponse(content="<h1>AI Crop Disease Detection API</h1><p>Visit <a href='/docs'>/docs</a> for Swagger documentation.</p>", status_code=200)
 
 @app.exception_handler(Exception)
-async def global_exception_handler(request: Request, exc: Exception):
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.error("Unhandled server error on %s: %s", request.url.path, exc, exc_info=True)
     return JSONResponse(
         status_code=500,
         content={
             "status": "error",
-            "message": "An unexpected internal server error occurred.",
-            "detail": str(exc)
-        }
+            "detail": "An internal server error occurred while processing the request.",
+        },
     )
+
+
+async def read_upload_bounded(file: UploadFile, max_bytes: int = MAX_FILE_SIZE_BYTES) -> bytes:
+    """Reads an uploaded file in chunks and aborts early with FileTooLargeError if it exceeds max_bytes."""
+    chunks = []
+    total = 0
+    while True:
+        chunk = await file.read(UPLOAD_READ_CHUNK_BYTES)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            size_mb = total / (1024 * 1024)
+            raise FileTooLargeError(f"File size (>{size_mb:.2f} MB) exceeds the 15 MB limit.")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+@app.get("/", include_in_schema=False)
+async def serve_frontend():
+    index_path = FRONTEND_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return JSONResponse({"message": "Frontend not found. Visit /docs for Swagger API."})
+
+
+@app.get(
+    "/health",
+    tags=["System"],
+    response_model=HealthResponse,
+    summary="Service & MobileNetV2 Readiness Check",
+)
+async def health_check():
+    """Returns backend health, MobileNetV2 model availability, and supported crop summary."""
+    status_info = get_service().get_status()
+    return {
+        "status": "healthy" if status_info["model_ready"] else "degraded",
+        "service": API_TITLE,
+        "model_ready": status_info["model_ready"],
+        "model_exists": status_info["model_exists"],
+        "model_path": status_info["model_path"],
+        "model_error": status_info["model_error"],
+        "classes_count": status_info["classes_count"],
+        "supported_crops": status_info["supported_crops"],
+    }
+
+
+@app.get(
+    "/classes",
+    tags=["Catalog"],
+    response_model=ClassesResponse,
+    responses={503: {"model": ErrorResponse}},
+    summary="List Supported Crops & 15 Disease Classes",
+)
+async def list_classes():
+    """Returns all supported crops and 15 disease/healthy classes from saved_models/class_names.json."""
+    service = get_service()
+    if not service.class_names:
+        raise HTTPException(
+            status_code=503,
+            detail="Class mapping file saved_models/class_names.json is missing or unreadable.",
+        )
+
+    crops_grouped = {}
+    flat_classes = []
+    for idx, cname in enumerate(service.class_names):
+        meta = service.classes_meta.get(cname, {})
+        crop = meta.get("crop", "Unknown")
+        item = {
+            "index": idx,
+            "class_name": cname,
+            "crop": crop,
+            "disease": meta.get("disease", cname),
+            "display_name": meta.get("display_name", cname),
+            "is_healthy": meta.get("is_healthy", False),
+            "pathogen": meta.get("pathogen", "Unknown"),
+            "severity": meta.get("severity", "None"),
+        }
+        crops_grouped.setdefault(crop, []).append(item)
+        flat_classes.append(item)
+
+    return {
+        "status": "success",
+        "total_classes": len(flat_classes),
+        "crops": list(crops_grouped.keys()),
+        "classes_by_crop": crops_grouped,
+        "classes": flat_classes,
+    }
+
+
+@app.post(
+    "/predict",
+    tags=["Inference"],
+    response_model=PredictResponse,
+    responses={
+        400: {"model": ErrorResponse, "description": "Invalid, empty, unsupported, or corrupted image"},
+        413: {"model": ErrorResponse, "description": "Uploaded file exceeds 15 MB limit"},
+        422: {"model": ErrorResponse, "description": "Uploaded image rejected as non-leaf or out-of-distribution input"},
+        503: {"model": ErrorResponse, "description": "Trained MobileNetV2 model not loaded"},
+    },
+    summary="Classify Leaf Image & Return Disease Advisory",
+)
+async def predict(
+    file: UploadFile = File(..., description="Crop leaf image file (JPG, JPEG, PNG, WEBP, BMP)"),
+    top_k: int = Query(default=3, ge=1, le=15, description="Number of top candidate predictions"),
+    reject_ood: bool = Query(default=True, description="Reject non-leaf or uniform blank images with HTTP 422"),
+):
+    """
+    Validates an uploaded leaf image, converts to RGB, resizes to 224x224,
+    applies MobileNetV2 [-1, 1] preprocessing, checks out-of-distribution leaf similarity,
+    runs temperature-calibrated MobileNetV2 inference, and returns the predicted crop,
+    disease, calibrated confidence %, top 3 candidates, and treatment advisory.
+    """
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No filename provided in upload.")
+
+    ext = Path(file.filename).suffix.lower()
+    if ext and ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported file extension '{ext}'. Allowed formats: JPG, JPEG, PNG, WEBP, BMP.",
+        )
+
+    raw_ctype = (file.content_type or "").lower()
+    content_type = raw_ctype.split(";")[0].strip()
+    if content_type and content_type not in ALLOWED_CONTENT_TYPES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported content type '{file.content_type}'. Please upload a valid image file.",
+        )
+
+    service = get_service()
+    try:
+        image_bytes = await read_upload_bounded(file)
+        result = service.predict(image_bytes, top_k=top_k, reject_ood=reject_ood)
+    except InvalidImageError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except FileTooLargeError as exc:
+        raise HTTPException(status_code=413, detail=str(exc))
+    except OutOfDistributionError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except ModelNotReadyError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+
+    result["status"] = "success"
+    result["filename"] = file.filename
+    return result
+
+
+@app.get(
+    "/advisories",
+    tags=["Catalog"],
+    response_model=AdvisoriesResponse,
+    responses={503: {"model": ErrorResponse}},
+    summary="List All 15 Disease & Healthy Advisories",
+)
+async def get_all_advisories():
+    """Returns all 15 disease/healthy agronomic advisory profiles from backend/advisory.json."""
+    service = get_service()
+    if not service.advisories:
+        raise HTTPException(status_code=503, detail="Advisory knowledge base backend/advisory.json not loaded.")
+    return {
+        "status": "success",
+        "total": len(service.advisories),
+        "disclaimer": PRELIMINARY_DISCLAIMER,
+        "advisories": service.advisories,
+    }
+
+
+@app.get(
+    "/model-info",
+    tags=["Metadata"],
+    response_model=ModelInfoResponse,
+    summary="Model Architecture & Held-Out Evaluation Metrics",
+)
+async def get_model_info():
+    """Returns model readiness and actual evaluation metrics from saved_models/evaluation_metrics.json."""
+    service = get_service()
+    status_info = service.get_status()
+    metrics = service.get_evaluation_metrics()
+
+    return {
+        "model_name": "MobileNetV2 Transfer Learning Classifier",
+        "model_ready": status_info["model_ready"],
+        "model_error": status_info["model_error"],
+        "input_shape": [224, 224, 3],
+        "preprocessing": "mobilenet_v2.preprocess_input",
+        "num_classes": status_info["classes_count"],
+        "evaluated": metrics is not None,
+        "metrics": metrics,
+        "calibration": service.get_calibration_summary(),
+    }
+
+
+@app.get(
+    "/dataset-stats",
+    tags=["Metadata"],
+    response_model=DatasetStatsResponse,
+    summary="Dataset Cleaning & 70:15:15 Stratified Split Statistics",
+)
+async def get_dataset_stats():
+    """Returns live dataset and 70:15:15 split counts from dataset/raw and dataset/processed."""
+    return get_dataset_stats_summary()
+
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("backend.main.py:app", host="127.0.0.1", port=8000, reload=True)
+
+    print("=" * 65)
+    print(" Starting AI Crop Disease Detection & Advisory API")
+    print(" Web UI      : http://127.0.0.1:8000")
+    print(" Swagger Docs: http://127.0.0.1:8000/docs")
+    print("=" * 65)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=False)

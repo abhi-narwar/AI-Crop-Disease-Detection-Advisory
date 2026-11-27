@@ -21,6 +21,8 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+*.log
 
 # Virtual Environments
 venv/
@@ -50,5 +52,16 @@ $RECYCLE.BIN/
 *.sublime-project
 *.sublime-workspace
 
-# Large processed cache (manifests are versioned)
-data/processed/
+# Large dataset trees & temporary staging dirs
+dataset/raw/
+dataset/processed/
+dataset/_*_staging/
+dataset/_*_old/
+saved_models/phase1_best.h5
+saved_models/phase2_best.h5
+saved_models/*.tmp
+.env
+*.bak
+*.tmp
+tmp/
+temp/

@@ -1,0 +1,957 @@
+{
+  "Pepper__bell___Bacterial_spot": {
+    "class_name": "Pepper__bell___Bacterial_spot",
+    "crop": "Bell Pepper",
+    "disease_name": "Bacterial Spot",
+    "condition": "Bacterial Spot",
+    "display_name": "Bell Pepper - Bacterial Spot",
+    "is_healthy": false,
+    "severity": "High",
+    "pathogen_type": "Bacterium",
+    "scientific_name": "Xanthomonas campestris pv. vesicatoria",
+    "short_description": "A bacterial foliar and fruit infection of bell pepper that spreads rapidly through splashing water in warm, humid weather, causing leaf spots, premature leaf drop, and raised scabby spots on fruit.",
+    "summary": "A bacterial foliar and fruit infection of bell pepper that spreads rapidly through splashing water in warm, humid weather, causing leaf spots, premature leaf drop, and raised scabby spots on fruit.",
+    "visible_symptoms": [
+      "Small, water-soaked circular or irregular spots on leaves that turn dark brown to black",
+      "Yellow halos surrounding older leaf spots before leaves turn yellow and drop off",
+      "Rough, raised, blister-like or scabby spots on developing bell pepper fruits",
+      "Sunscald on exposed fruit caused by heavy early leaf loss"
+    ],
+    "visual_symptoms": [
+      "Small, water-soaked circular or irregular spots on leaves that turn dark brown to black",
+      "Yellow halos surrounding older leaf spots before leaves turn yellow and drop off",
+      "Rough, raised, blister-like or scabby spots on developing bell pepper fruits",
+      "Sunscald on exposed fruit caused by heavy early leaf loss"
+    ],
+    "favorable_conditions": [
+      "Warm temperatures and high relative humidity",
+      "Overhead sprinkler irrigation or wind-driven rain causing water splash",
+      "Handling plants or pruning while foliage is still wet"
+    ],
+    "prevention_measures": [
+      "Plant certified disease-free seeds or resistant bell pepper varieties",
+      "Rotate bell peppers with non-solanaceous crops (avoid tomato, potato, and eggplant in the same bed for multiple seasons)",
+      "Use drip irrigation and surface mulch to keep soil and water from splashing onto lower leaves",
+      "Space plants adequately to promote airflow so leaves dry quickly after dew or rain"
+    ],
+    "preventive_measures": [
+      "Plant certified disease-free seeds or resistant bell pepper varieties",
+      "Rotate bell peppers with non-solanaceous crops (avoid tomato, potato, and eggplant in the same bed for multiple seasons)",
+      "Use drip irrigation and surface mulch to keep soil and water from splashing onto lower leaves",
+      "Space plants adequately to promote airflow so leaves dry quickly after dew or rain"
+    ],
+    "management_recommendations": [
+      "Stop overhead watering immediately and switch to ground-level drip or furrow irrigation",
+      "When foliage is dry, gently prune and bag severely affected lower leaves; do not add infected leaves to home compost",
+      "Clean hands and disinfect pruning shears between plants using clean soap/water or standard tool disinfectant",
+      "Avoid working inside the crop row while plants are wet to limit mechanical spread",
+      "If safe biological suppression is desired, ask a local extension specialist about approved copper-free bio-bactericides (such as Bacillus-based products) suited to your region"
+    ],
+    "immediate_actions": [
+      "Stop overhead watering immediately and switch to ground-level drip or furrow irrigation",
+      "When foliage is dry, gently prune and bag severely affected lower leaves; do not compost infected debris",
+      "Clean hands and disinfect tools between plants, and avoid handling wet foliage"
+    ],
+    "organic_control": [
+      "Remove and dispose of heavily spotted leaves safely away from healthy beds",
+      "Consider locally approved biological sprays (such as Bacillus subtilis products) only after confirming local label suitability"
+    ],
+    "chemical_control": [
+      "Do not apply unregistered bactericides or guess chemical mixtures/dosages",
+      "Consult a licensed local agronomist or agricultural extension officer for approved bactericide options and mandatory pre-harvest waiting periods"
+    ],
+    "when_to_consult_expert": [
+      "If leaf spots spread rapidly to upper young leaves or developing fruits across multiple rows",
+      "If image prediction confidence is moderate/low or symptoms could also be fungal spot or nutrient burn",
+      "Before purchasing or spraying any commercial copper or chemical bactericide so an expert can confirm the diagnosis and local dosage regulations"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Pepper__bell___healthy": {
+    "class_name": "Pepper__bell___healthy",
+    "crop": "Bell Pepper",
+    "disease_name": "Healthy Leaf",
+    "condition": "Healthy Leaf",
+    "display_name": "Bell Pepper - Healthy Leaf",
+    "is_healthy": true,
+    "severity": "None",
+    "pathogen_type": "None",
+    "scientific_name": "Capsicum annuum",
+    "short_description": "The uploaded bell pepper leaf shows uniform green color, smooth margins, and no visible signs of bacterial spots, fungal lesions, or pest injury.",
+    "summary": "The uploaded bell pepper leaf shows uniform green color, smooth margins, and no visible signs of bacterial spots, fungal lesions, or pest injury.",
+    "visible_symptoms": [
+      "Uniform, vibrant green leaf surface without yellow halos or dead spots",
+      "Smooth, intact leaf edges without abnormal curling, blistering, or stippling",
+      "Normal, firm leaf texture free of powdery mold or webbing"
+    ],
+    "visual_symptoms": [
+      "Uniform, vibrant green leaf surface without yellow halos or dead spots",
+      "Smooth, intact leaf edges without abnormal curling, blistering, or stippling",
+      "Normal, firm leaf texture free of powdery mold or webbing"
+    ],
+    "favorable_conditions": [
+      "Consistent root-zone moisture without waterlogging",
+      "Good sunlight, balanced soil nutrients, and clean airflow through the canopy"
+    ],
+    "prevention_measures": [
+      "Continue routine weekly scouting on both upper and lower leaf surfaces",
+      "Water at the soil base in the morning so foliage stays dry",
+      "Maintain balanced soil fertility and mulch beds to reduce soil splash",
+      "Practice multi-year crop rotation away from tomatoes and potatoes"
+    ],
+    "preventive_measures": [
+      "Continue routine weekly scouting on both upper and lower leaf surfaces",
+      "Water at the soil base in the morning so foliage stays dry",
+      "Maintain balanced soil fertility and mulch beds to reduce soil splash",
+      "Practice multi-year crop rotation away from tomatoes and potatoes"
+    ],
+    "management_recommendations": [
+      "No disease treatment is needed because the sample appears healthy",
+      "Keep inspecting nearby plants and shaded lower leaves during humid weather",
+      "Avoid unnecessary preventive chemical sprays so beneficial insects stay active"
+    ],
+    "immediate_actions": [
+      "No disease treatment required; continue regular watering and balanced crop care",
+      "Inspect leaf undersides periodically for early signs of aphids, mites, or small spots"
+    ],
+    "organic_control": [
+      "Maintain healthy soil organic matter and encourage natural beneficial insects nearby"
+    ],
+    "chemical_control": [
+      "No chemical intervention required; avoid unnecessary chemical spraying"
+    ],
+    "when_to_consult_expert": [
+      "If other leaves on the same plant show wilting, yellowing, spots, or curling not captured in this single photo",
+      "If overall plant growth stalls despite adequate watering and sunlight"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Potato___Early_blight": {
+    "class_name": "Potato___Early_blight",
+    "crop": "Potato",
+    "disease_name": "Early Blight",
+    "condition": "Early Blight",
+    "display_name": "Potato - Early Blight",
+    "is_healthy": false,
+    "severity": "Moderate",
+    "pathogen_type": "Fungus",
+    "scientific_name": "Alternaria solani",
+    "short_description": "A common fungal foliar disease of potato that typically starts on older lower leaves, producing dark brown spots with characteristic concentric target-like rings.",
+    "summary": "A common fungal foliar disease of potato that typically starts on older lower leaves, producing dark brown spots with characteristic concentric target-like rings.",
+    "visible_symptoms": [
+      "Small dark brown to black spots starting first on older, lower potato leaves",
+      "Distinct concentric rings inside larger spots creating a target-board pattern",
+      "Yellowing tissue around lesions as spots expand and merge",
+      "Premature yellowing and drying of lower foliage moving upward"
+    ],
+    "visual_symptoms": [
+      "Small dark brown to black spots starting first on older, lower potato leaves",
+      "Distinct concentric rings inside larger spots creating a target-board pattern",
+      "Yellowing tissue around lesions as spots expand and merge",
+      "Premature yellowing and drying of lower foliage moving upward"
+    ],
+    "favorable_conditions": [
+      "Warm temperatures alternating between wet dew/rain and dry periods",
+      "Plant stress caused by low soil fertility, drought, or heavy tuber load",
+      "Overwintering fungal spores left in old potato vines or soil debris"
+    ],
+    "prevention_measures": [
+      "Plant certified disease-free seed tubers from reputable sources",
+      "Rotate potatoes with non-host crops (such as grains, corn, or legumes) across seasons",
+      "Maintain steady soil moisture and adequate nitrogen/potassium nutrition to prevent plant stress",
+      "Remove or thoroughly incorporate old crop residue after harvest"
+    ],
+    "preventive_measures": [
+      "Plant certified disease-free seed tubers from reputable sources",
+      "Rotate potatoes with non-host crops (such as grains, corn, or legumes) across seasons",
+      "Maintain steady soil moisture and adequate nitrogen/potassium nutrition to prevent plant stress",
+      "Remove or thoroughly incorporate old crop residue after harvest"
+    ],
+    "management_recommendations": [
+      "Remove and dispose of heavily infected bottom leaves when plants are dry to reduce fungal spores",
+      "Irrigate early in the day at soil level so leaves dry quickly before nightfall",
+      "Reduce plant stress through even watering and balanced fertilization",
+      "Check nearby plants carefully because Late Blight can sometimes co-occur in the same field"
+    ],
+    "immediate_actions": [
+      "Remove severely blighted bottom leaves safely and dispose off-site",
+      "Shift irrigation to morning hours at the soil base to minimize overnight leaf wetness",
+      "Inspect surrounding potato plants to distinguish localized Early Blight from fast-spreading Late Blight"
+    ],
+    "organic_control": [
+      "Remove infected lower foliage early and keep canopy airflow open",
+      "Consult local agricultural advisors regarding approved biological fungicides (e.g., Bacillus or Trichoderma formulations)"
+    ],
+    "chemical_control": [
+      "Do not invent spray schedules or guess chemical dosages",
+      "Consult a local agricultural extension officer for regionally approved protectant fungicides and label directions if disease threatens yield"
+    ],
+    "when_to_consult_expert": [
+      "If dark lesions expand rapidly with pale halos or white fuzz underneath (which could indicate more dangerous Late Blight)",
+      "If upper canopy leaves begin yellowing and dying before tuber bulking finishes",
+      "Before selecting any commercial fungicide treatment"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Potato___Late_blight": {
+    "class_name": "Potato___Late_blight",
+    "crop": "Potato",
+    "disease_name": "Late Blight",
+    "condition": "Late Blight",
+    "display_name": "Potato - Late Blight",
+    "is_healthy": false,
+    "severity": "Critical",
+    "pathogen_type": "Oomycete / Water Mold",
+    "scientific_name": "Phytophthora infestans",
+    "short_description": "A fast-moving, destructive water-mold disease of potato that can collapse foliage and cause tuber rot rapidly during cool, damp weather.",
+    "summary": "A fast-moving, destructive water-mold disease of potato that can collapse foliage and cause tuber rot rapidly during cool, damp weather.",
+    "visible_symptoms": [
+      "Large, irregular, water-soaked pale-green to dark brown or black blotches on leaf tips and margins",
+      "White, powdery or cottony mold-like growth on leaf undersides during humid mornings",
+      "Dark brown to purplish lesions on stems leading to rapid vine collapse",
+      "Reddish-brown firm rot beneath the skin of infected tubers"
+    ],
+    "visual_symptoms": [
+      "Large, irregular, water-soaked pale-green to dark brown or black blotches on leaf tips and margins",
+      "White, powdery or cottony mold-like growth on leaf undersides during humid mornings",
+      "Dark brown to purplish lesions on stems leading to rapid vine collapse",
+      "Reddish-brown firm rot beneath the skin of infected tubers"
+    ],
+    "favorable_conditions": [
+      "Cool, cloudy, wet weather and high relative humidity",
+      "Extended leaf wetness from rain, fog, or evening irrigation",
+      "Volunteer potato shoots or discarded cull piles harboring live pathogen"
+    ],
+    "prevention_measures": [
+      "Plant certified disease-free seed tubers and late-blight-tolerant potato cultivars where available",
+      "Destroy volunteer potato plants and leftover tuber cull piles before planting season",
+      "Hill soil well over developing tubers to shield them from spores washing off leaves",
+      "Monitor regional Late Blight weather alerts and avoid dense, poorly drained beds"
+    ],
+    "preventive_measures": [
+      "Plant certified disease-free seed tubers and late-blight-tolerant potato cultivars where available",
+      "Destroy volunteer potato plants and leftover tuber cull piles before planting season",
+      "Hill soil well over developing tubers to shield them from spores washing off leaves",
+      "Monitor regional Late Blight weather alerts and avoid dense, poorly drained beds"
+    ],
+    "management_recommendations": [
+      "Treat this as urgent: inspect the rest of the field and neighboring potato or tomato plants immediately",
+      "Stop all overhead irrigation immediately to slow spore spread",
+      "Carefully pull, bag, and destroy isolated severely infected plants away from the field (never compost them)",
+      "Contact local agricultural extension services promptly for confirmed identification and approved rapid containment advice"
+    ],
+    "immediate_actions": [
+      "Inspect surrounding potato and tomato crops immediately because airborne spores spread rapidly",
+      "Halt overhead irrigation at once",
+      "Isolate and destroy severely infected vines in sealed bags; do not leave cut vines near healthy plants",
+      "Contact a local agronomist urgently for verified local containment steps"
+    ],
+    "organic_control": [
+      "Strictly remove and destroy isolated infected plants early to protect nearby healthy rows",
+      "Verify any approved preventative organic copper options with your local certification body before use"
+    ],
+    "chemical_control": [
+      "Late Blight requires region-specific approved treatments due to pathogen strain resistance—never guess chemical names or dosages",
+      "Contact a licensed agronomist or extension specialist immediately for locally approved oomycete management options"
+    ],
+    "when_to_consult_expert": [
+      "Immediately upon seeing water-soaked leaf blotches or white underside growth—Late Blight can spread across an entire field within days",
+      "Before harvesting tubers from an affected field to avoid storage rot",
+      "To verify whether the infection is Late Blight versus Early Blight or frost/wind damage"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Potato___healthy": {
+    "class_name": "Potato___healthy",
+    "crop": "Potato",
+    "disease_name": "Healthy Leaf",
+    "condition": "Healthy Leaf",
+    "display_name": "Potato - Healthy Leaf",
+    "is_healthy": true,
+    "severity": "None",
+    "pathogen_type": "None",
+    "scientific_name": "Solanum tuberosum",
+    "short_description": "The potato leaflet appears vibrant green and crisp with no visible concentric rings, water-soaked blight blotches, or insect damage.",
+    "summary": "The potato leaflet appears vibrant green and crisp with no visible concentric rings, water-soaked blight blotches, or insect damage.",
+    "visible_symptoms": [
+      "Deep, uniform green compound leaflets with clean margins",
+      "No water-soaked lesions, brown target rings, or white underside sporulation",
+      "Sturdy, upright stems supporting normal canopy growth"
+    ],
+    "visual_symptoms": [
+      "Deep, uniform green compound leaflets with clean margins",
+      "No water-soaked lesions, brown target rings, or white underside sporulation",
+      "Sturdy, upright stems supporting normal canopy growth"
+    ],
+    "favorable_conditions": [
+      "Cool-to-moderate temperatures, loose well-drained soil, and steady moisture",
+      "Good soil hilling and weed-free rows"
+    ],
+    "prevention_measures": [
+      "Continue inspecting lower and shaded leaves twice a week during damp weather",
+      "Keep soil mounded around stems to protect tubers from sunlight and washed spores",
+      "Use early-morning soil-level irrigation and follow multi-year crop rotation"
+    ],
+    "preventive_measures": [
+      "Continue inspecting lower and shaded leaves twice a week during damp weather",
+      "Keep soil mounded around stems to protect tubers from sunlight and washed spores",
+      "Use early-morning soil-level irrigation and follow multi-year crop rotation"
+    ],
+    "management_recommendations": [
+      "No disease treatment needed; continue standard crop care and watering",
+      "Keep monitoring nearby tomato and potato plants after rain or cool foggy mornings"
+    ],
+    "immediate_actions": [
+      "No disease intervention needed; maintain routine field scouting and soil hilling"
+    ],
+    "organic_control": [
+      "Maintain soil organic matter and avoid overhead watering late in the day"
+    ],
+    "chemical_control": [
+      "No chemical application required"
+    ],
+    "when_to_consult_expert": [
+      "If lower leaves begin yellowing prematurely or dark spots appear after wet weather",
+      "If plants wilt unevenly despite moist soil"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Bacterial_spot": {
+    "class_name": "Tomato_Bacterial_spot",
+    "crop": "Tomato",
+    "disease_name": "Bacterial Spot",
+    "condition": "Bacterial Spot",
+    "display_name": "Tomato - Bacterial Spot",
+    "is_healthy": false,
+    "severity": "High",
+    "pathogen_type": "Bacterium",
+    "scientific_name": "Xanthomonas perforans / euvesicatoria",
+    "short_description": "A contagious bacterial disease of tomato causing numerous small dark spots on leaves, stems, and raised scabby spots on green tomato fruit.",
+    "summary": "A contagious bacterial disease of tomato causing numerous small dark spots on leaves, stems, and raised scabby spots on green tomato fruit.",
+    "visible_symptoms": [
+      "Small, dark brown, circular-to-angular water-soaked spots on leaves",
+      "Yellow halos around spots that eventually merge, turning leaflets brown and torn",
+      "Black specks on stems, flower stalks, and calyxes",
+      "Small raised, dark scabby spots with pale halos on green tomato fruit"
+    ],
+    "visual_symptoms": [
+      "Small, dark brown, circular-to-angular water-soaked spots on leaves",
+      "Yellow halos around spots that eventually merge, turning leaflets brown and torn",
+      "Black specks on stems, flower stalks, and calyxes",
+      "Small raised, dark scabby spots with pale halos on green tomato fruit"
+    ],
+    "favorable_conditions": [
+      "Warm temperatures combined with rain, dew, or overhead watering",
+      "Splashing water droplets and touching wet plants during pruning or tying"
+    ],
+    "prevention_measures": [
+      "Start with certified disease-free seed or healthy inspected transplants",
+      "Avoid planting tomatoes in the same bed as peppers or tomatoes for 2–3 years",
+      "Install drip irrigation and plastic or straw mulch to eliminate soil splash",
+      "Stake and space plants cleanly for fast foliage drying"
+    ],
+    "preventive_measures": [
+      "Start with certified disease-free seed or healthy inspected transplants",
+      "Avoid planting tomatoes in the same bed as peppers or tomatoes for 2–3 years",
+      "Install drip irrigation and plastic or straw mulch to eliminate soil splash",
+      "Stake and space plants cleanly for fast foliage drying"
+    ],
+    "management_recommendations": [
+      "Discontinue overhead sprinklers immediately and water strictly at the base",
+      "Prune heavily affected lower leaves only when plants are dry, and sanitize pruning shears between plants",
+      "Avoid brushing past or tying wet tomato plants",
+      "Bag and remove severely diseased plant material off-site"
+    ],
+    "immediate_actions": [
+      "Switch immediately to ground-level watering to halt splash transmission",
+      "Prune severely affected bottom foliage during dry afternoon hours and disinfect tools",
+      "Do not handle wet plants"
+    ],
+    "organic_control": [
+      "Practice strict dry-weather pruning and tool hygiene",
+      "Ask a local advisor about approved biological sprays (such as Bacillus amyloliquefaciens) if needed"
+    ],
+    "chemical_control": [
+      "Do not mix or apply unapproved bactericides or guess dosages",
+      "Consult an agricultural extension agent for regionally approved bacterial spot management and label instructions"
+    ],
+    "when_to_consult_expert": [
+      "When spots appear on flowers, stems, or developing fruit",
+      "Because Bacterial Spot, Septoria Leaf Spot, and Early Target Spot look very similar in photos, seek expert confirmation before treating"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Early_blight": {
+    "class_name": "Tomato_Early_blight",
+    "crop": "Tomato",
+    "disease_name": "Early Blight",
+    "condition": "Early Blight",
+    "display_name": "Tomato - Early Blight",
+    "is_healthy": false,
+    "severity": "Moderate",
+    "pathogen_type": "Fungus",
+    "scientific_name": "Alternaria linariae / Alternaria solani",
+    "short_description": "A widespread fungal tomato disease starting on older bottom leaves with dark brown target-ring spots and yellow halos that gradually move up the plant.",
+    "summary": "A widespread fungal tomato disease starting on older bottom leaves with dark brown target-ring spots and yellow halos that gradually move up the plant.",
+    "visible_symptoms": [
+      "Dark brown lesions with concentric bullseye rings starting on oldest lower leaves",
+      "Noticeable yellow halo surrounding each expanding necrotic spot",
+      "Dark sunken bands on young stems near the soil line or along main stems",
+      "Sunken leathery dark rot near the stem end of ripening tomatoes"
+    ],
+    "visual_symptoms": [
+      "Dark brown lesions with concentric bullseye rings starting on oldest lower leaves",
+      "Noticeable yellow halo surrounding each expanding necrotic spot",
+      "Dark sunken bands on young stems near the soil line or along main stems",
+      "Sunken leathery dark rot near the stem end of ripening tomatoes"
+    ],
+    "favorable_conditions": [
+      "Warm weather with morning dew, high humidity, or frequent rain",
+      "Plants stressed by heavy fruit load, nitrogen deficiency, or irregular watering"
+    ],
+    "prevention_measures": [
+      "Stake or cage tomato plants to keep foliage well above bare soil",
+      "Lay clean mulch around the base of plants early in the season",
+      "Maintain adequate spacing and balanced soil nutrients",
+      "Rotate out of tomatoes, potatoes, and peppers for multiple seasons and clear old vines after harvest"
+    ],
+    "preventive_measures": [
+      "Stake or cage tomato plants to keep foliage well above bare soil",
+      "Lay clean mulch around the base of plants early in the season",
+      "Maintain adequate spacing and balanced soil nutrients",
+      "Rotate out of tomatoes, potatoes, and peppers for multiple seasons and clear old vines after harvest"
+    ],
+    "management_recommendations": [
+      "Prune off infected lowest leaves carefully when foliage is dry to break the spore-splash cycle",
+      "Add clean straw or organic mulch over bare soil under the plants",
+      "Water at the root zone in the morning and maintain steady plant nutrition",
+      "Sanitize shears and hands after removing diseased foliage"
+    ],
+    "immediate_actions": [
+      "Remove lower spotted leaves during dry weather and dispose in sealed trash",
+      "Apply clean mulch beneath plants to block soil spore splash",
+      "Avoid wetting leaves during irrigation"
+    ],
+    "organic_control": [
+      "Sanitation pruning plus mulching and airflow pruning",
+      "Consult a local advisor before using approved biofungicides (e.g., Bacillus subtilis) according to product labels"
+    ],
+    "chemical_control": [
+      "Do not invent spray intervals or apply unverified chemical dosages",
+      "Consult a local extension officer for approved protectant options and label safety rules if defoliation accelerates"
+    ],
+    "when_to_consult_expert": [
+      "If dark stem lesions girdle young plants or spots spread rapidly onto green fruit",
+      "To rule out Septoria Leaf Spot or Late Blight, which share overlapping leaf spotting"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Late_blight": {
+    "class_name": "Tomato_Late_blight",
+    "crop": "Tomato",
+    "disease_name": "Late Blight",
+    "condition": "Late Blight",
+    "display_name": "Tomato - Late Blight",
+    "is_healthy": false,
+    "severity": "Critical",
+    "pathogen_type": "Oomycete / Water Mold",
+    "scientific_name": "Phytophthora infestans",
+    "short_description": "A severe, fast-spreading water-mold disease of tomato that produces greasy dark blotches on leaves, brown stem collapse, and firm bronze rot on fruit.",
+    "summary": "A severe, fast-spreading water-mold disease of tomato that produces greasy dark blotches on leaves, brown stem collapse, and firm bronze rot on fruit.",
+    "visible_symptoms": [
+      "Large, greasy, water-soaked olive-green to dark brown blotches on leaves",
+      "White downy fungal-like growth visible on leaf undersides in humid conditions",
+      "Dark brown greasy patches on stems and leaf stalks causing sudden wilting",
+      "Firm, greasy, golden-brown to dark blotches on green and ripe tomatoes"
+    ],
+    "visual_symptoms": [
+      "Large, greasy, water-soaked olive-green to dark brown blotches on leaves",
+      "White downy fungal-like growth visible on leaf undersides in humid conditions",
+      "Dark brown greasy patches on stems and leaf stalks causing sudden wilting",
+      "Firm, greasy, golden-brown to dark blotches on green and ripe tomatoes"
+    ],
+    "favorable_conditions": [
+      "Cool, damp, overcast weather and prolonged leaf wetness",
+      "Airborne spores traveling from nearby infected tomato or potato fields",
+      "High humidity in unventilated greenhouses or dense outdoor canopies"
+    ],
+    "prevention_measures": [
+      "Choose late-blight-resistant tomato varieties when planting in cool, wet climates",
+      "Keep tomato beds separated from potato volunteer plants and cull piles",
+      "Maximize airflow with wide spacing, trellising, and greenhouse ventilation fans",
+      "Water only at ground level early in the day"
+    ],
+    "preventive_measures": [
+      "Choose late-blight-resistant tomato varieties when planting in cool, wet climates",
+      "Keep tomato beds separated from potato volunteer plants and cull piles",
+      "Maximize airflow with wide spacing, trellising, and greenhouse ventilation fans",
+      "Water only at ground level early in the day"
+    ],
+    "management_recommendations": [
+      "Act promptly: inspect the whole tomato crop and nearby potato plants immediately",
+      "Stop all overhead watering and increase greenhouse airflow if indoors",
+      "Carefully bag and remove isolated infected plants before spores blow onto healthy plants",
+      "Alert local agricultural extension services for verified local Late Blight guidance"
+    ],
+    "immediate_actions": [
+      "Inspect all nearby tomato and potato foliage right away",
+      "Seal and remove isolated heavily infected plants in plastic bags—do not compost",
+      "Halt overhead irrigation and contact a local agronomist urgently"
+    ],
+    "organic_control": [
+      "Immediate removal and safe disposal of infected plants to limit airborne spread",
+      "Verify any approved organic preventative measures with local extension authorities"
+    ],
+    "chemical_control": [
+      "Never guess chemical sprays or dosages for Late Blight, as regional strains differ in sensitivity",
+      "Consult a licensed agricultural specialist immediately for locally approved treatments and harvest safety intervals"
+    ],
+    "when_to_consult_expert": [
+      "Immediately upon seeing water-soaked blotches or white underside sporulation—this disease can destroy plants within days",
+      "If nearby potato crops or neighbor gardens are affected",
+      "Before applying any treatment or deciding whether to remove affected crops"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Leaf_Mold": {
+    "class_name": "Tomato_Leaf_Mold",
+    "crop": "Tomato",
+    "disease_name": "Leaf Mold",
+    "condition": "Leaf Mold",
+    "display_name": "Tomato - Leaf Mold",
+    "is_healthy": false,
+    "severity": "Moderate",
+    "pathogen_type": "Fungus",
+    "scientific_name": "Passalora fulva",
+    "short_description": "A humidity-loving fungal disease (common in greenhouses and high tunnels) causing pale yellow blotches on upper leaf surfaces and velvety olive-brown mold underneath.",
+    "summary": "A humidity-loving fungal disease (common in greenhouses and high tunnels) causing pale yellow blotches on upper leaf surfaces and velvety olive-brown mold underneath.",
+    "visible_symptoms": [
+      "Pale green or yellowish indistinct patches appearing on the upper side of older leaves",
+      "Olive-green to grayish-brown velvety mold growing directly underneath those yellow patches",
+      "Infected leaves curling upward, drying brown, and dropping prematurely",
+      "Occasional dark leathery patches at the stem end of fruits in severe cases"
+    ],
+    "visual_symptoms": [
+      "Pale green or yellowish indistinct patches appearing on the upper side of older leaves",
+      "Olive-green to grayish-brown velvety mold growing directly underneath those yellow patches",
+      "Infected leaves curling upward, drying brown, and dropping prematurely",
+      "Occasional dark leathery patches at the stem end of fruits in severe cases"
+    ],
+    "favorable_conditions": [
+      "High relative humidity above 85% and stagnant air",
+      "Enclosed greenhouses, polyhouses, or dense shaded outdoor canopies"
+    ],
+    "prevention_measures": [
+      "Select greenhouse tomato varieties bred for Leaf Mold resistance",
+      "Prune suckers and space plants generously to keep air moving smoothly",
+      "Use greenhouse ridge vents and circulation fans to keep relative humidity down",
+      "Sanitize greenhouse benches, stakes, and twine between growing seasons"
+    ],
+    "preventive_measures": [
+      "Select greenhouse tomato varieties bred for Leaf Mold resistance",
+      "Prune suckers and space plants generously to keep air moving smoothly",
+      "Use greenhouse ridge vents and circulation fans to keep relative humidity down",
+      "Sanitize greenhouse benches, stakes, and twine between growing seasons"
+    ],
+    "management_recommendations": [
+      "Immediately open vents, space out crowded stems, and run airflow fans to lower humidity",
+      "Water strictly at the soil line in the morning so humidity drops before nightfall",
+      "Prune and bag infected lower leaves carefully to minimize airborne mold spores",
+      "Wash hands and tools after working in infected rows"
+    ],
+    "immediate_actions": [
+      "Increase ventilation and air circulation immediately to reduce humidity",
+      "Prune affected lower leaves into sealed bags and water only at soil level"
+    ],
+    "organic_control": [
+      "Humidity control and sucker pruning are the primary non-chemical controls",
+      "Ask a local advisor about approved botanical or microbial sprays if humidity remains high"
+    ],
+    "chemical_control": [
+      "Do not guess fungicides or spray intervals",
+      "Consult a greenhouse crop specialist or local extension officer for approved options if ventilation alone cannot halt spread"
+    ],
+    "when_to_consult_expert": [
+      "If velvety mold persists even after improving greenhouse ventilation and spacing",
+      "Because Leaf Mold can resemble early Late Blight on upper leaf surfaces, check the leaf underside and confirm with an agronomist if unsure"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "class_name": "Tomato_Septoria_leaf_spot",
+    "crop": "Tomato",
+    "disease_name": "Septoria Leaf Spot",
+    "condition": "Septoria Leaf Spot",
+    "display_name": "Tomato - Septoria Leaf Spot",
+    "is_healthy": false,
+    "severity": "High",
+    "pathogen_type": "Fungus",
+    "scientific_name": "Septoria lycopersici",
+    "short_description": "A destructive fungal leaf-spot disease of tomato that creates numerous small circular spots with pale gray centers and causes heavy upward defoliation.",
+    "summary": "A destructive fungal leaf-spot disease of tomato that creates numerous small circular spots with pale gray centers and causes heavy upward defoliation.",
+    "visible_symptoms": [
+      "Many small circular spots with dark brown borders and pale grayish-white centers",
+      "Tiny black pinhead dots (fruiting bodies) visible inside mature spot centers under close inspection",
+      "Heavily spotted leaves turning bright yellow, shriveling, and falling off from the bottom up",
+      "Exposed tomato fruits suffering sunscald after lower leaf loss"
+    ],
+    "visual_symptoms": [
+      "Many small circular spots with dark brown borders and pale grayish-white centers",
+      "Tiny black pinhead dots (fruiting bodies) visible inside mature spot centers under close inspection",
+      "Heavily spotted leaves turning bright yellow, shriveling, and falling off from the bottom up",
+      "Exposed tomato fruits suffering sunscald after lower leaf loss"
+    ],
+    "favorable_conditions": [
+      "Warm, wet weather and prolonged foliage moisture from rain or overhead sprinklers",
+      "Overwintering fungal debris and wild solanaceous weeds (such as nightshade) near field edges"
+    ],
+    "prevention_measures": [
+      "Practice crop rotation away from tomatoes and related crops across seasons",
+      "Remove nightshade and horsenettle weeds around garden and field borders",
+      "Stake plants upright and mulch soil early to block spore-laden rain splash",
+      "Clean up and dispose of old tomato stems and leaves promptly after harvest"
+    ],
+    "preventive_measures": [
+      "Practice crop rotation away from tomatoes and related crops across seasons",
+      "Remove nightshade and horsenettle weeds around garden and field borders",
+      "Stake plants upright and mulch soil early to block spore-laden rain splash",
+      "Clean up and dispose of old tomato stems and leaves promptly after harvest"
+    ],
+    "management_recommendations": [
+      "Prune away heavily spotted lower leaves when plants are dry and dispose of them safely",
+      "Cover exposed soil beneath plants with clean straw or landscape mulch",
+      "Avoid walking through or pruning wet tomato rows because sticky spores spread easily on hands and clothes",
+      "Switch completely to morning drip or root-level watering"
+    ],
+    "immediate_actions": [
+      "Remove spotted bottom leaves safely during dry weather and mulch bare soil",
+      "Avoid touching or working inside wet tomato beds",
+      "Water strictly at the base of plants"
+    ],
+    "organic_control": [
+      "Strict sanitation pruning, mulching, and weed removal",
+      "Consult a local advisor regarding approved bio-fungicides (e.g., Bacillus subtilis) suited to your crop label"
+    ],
+    "chemical_control": [
+      "Do not invent dosages or apply unlisted fungicides",
+      "Seek guidance from an agricultural extension specialist for locally approved foliar protectants if defoliation continues"
+    ],
+    "when_to_consult_expert": [
+      "If leaf loss climbs rapidly past the lower third of the plant before fruit ripens",
+      "To verify whether gray-centered spots are Septoria Leaf Spot rather than Bacterial Spot or Early Blight"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "class_name": "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "crop": "Tomato",
+    "disease_name": "Two-Spotted Spider Mites",
+    "condition": "Two-Spotted Spider Mites",
+    "display_name": "Tomato - Two-Spotted Spider Mites",
+    "is_healthy": false,
+    "severity": "High",
+    "pathogen_type": "Arachnid Pest",
+    "scientific_name": "Tetranychus urticae",
+    "short_description": "Tiny sap-sucking arachnid pests that thrive in hot, dry, dusty conditions, creating pale yellow leaf stippling, bronzing, and delicate webbing underneath leaves.",
+    "summary": "Tiny sap-sucking arachnid pests that thrive in hot, dry, dusty conditions, creating pale yellow leaf stippling, bronzing, and delicate webbing underneath leaves.",
+    "visible_symptoms": [
+      "Fine pale-yellow or whitish pinpoint speckling (stippling) on upper leaf surfaces",
+      "Leaves turning dull bronze, papery, or brittle and eventually drying out",
+      "Fine silky webbing visible on leaf undersides and stem junctions",
+      "Tiny moving pale-green or amber specks visible on leaf undersides with a magnifying lens"
+    ],
+    "visual_symptoms": [
+      "Fine pale-yellow or whitish pinpoint speckling (stippling) on upper leaf surfaces",
+      "Leaves turning dull bronze, papery, or brittle and eventually drying out",
+      "Fine silky webbing visible on leaf undersides and stem junctions",
+      "Tiny moving pale-green or amber specks visible on leaf undersides with a magnifying lens"
+    ],
+    "favorable_conditions": [
+      "Hot, dry, dusty conditions and drought-stressed tomato plants",
+      "Broad-spectrum insecticide sprays that accidentally wipe out natural predatory mites"
+    ],
+    "prevention_measures": [
+      "Keep tomato plants consistently watered to avoid drought stress",
+      "Reduce dust near field paths and inspect borders regularly with a 10x hand lens",
+      "Clear alternate weed hosts around field edges and greenhouse entrances",
+      "Preserve beneficial predatory insects by avoiding unnecessary broad-spectrum insecticides"
+    ],
+    "preventive_measures": [
+      "Keep tomato plants consistently watered to avoid drought stress",
+      "Reduce dust near field paths and inspect borders regularly with a 10x hand lens",
+      "Clear alternate weed hosts around field edges and greenhouse entrances",
+      "Preserve beneficial predatory insects by avoiding unnecessary broad-spectrum insecticides"
+    ],
+    "management_recommendations": [
+      "Check the underside of affected leaves with a hand lens for live mites and fine webbing",
+      "Gently rinse leaf undersides with clean water to knock down webbing and dust during cool morning hours",
+      "Alleviate moisture stress with consistent root-zone watering",
+      "Isolate or carefully prune heavily infested shoots into sealed bags so mites do not crawl to healthy plants"
+    ],
+    "immediate_actions": [
+      "Confirm live mites or webbing on the leaf underside",
+      "Use clean water sprays on undersides to dislodge webs and reduce dust stress",
+      "Remove and bag heavily bronzed leaves"
+    ],
+    "organic_control": [
+      "Consider releasing beneficial predatory mites (such as Phytoseiulus persimilis) in enclosed or high-value crops",
+      "Ask a local extension specialist about approved insecticidal soaps or horticultural oils applied safely away from hot midday sun"
+    ],
+    "chemical_control": [
+      "Standard insecticides often worsen spider mite outbreaks by killing natural predators—never apply random sprays or guessed dosages",
+      "Consult an entomologist or agricultural extension officer for selective, regionally approved miticides if populations explode"
+    ],
+    "when_to_consult_expert": [
+      "If fine webbing spreads across upper growing tips or fruit clusters",
+      "Before choosing a miticide so an expert can avoid chemicals that flare mite resistance or harm beneficial predators"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato__Target_Spot": {
+    "class_name": "Tomato__Target_Spot",
+    "crop": "Tomato",
+    "disease_name": "Target Spot",
+    "condition": "Target Spot",
+    "display_name": "Tomato - Target Spot",
+    "is_healthy": false,
+    "severity": "Moderate",
+    "pathogen_type": "Fungus",
+    "scientific_name": "Corynespora cassiicola",
+    "short_description": "A fungal foliar and fruit disease of tomato causing brown circular lesions that expand with target-like concentric rings in warm, humid canopies.",
+    "summary": "A fungal foliar and fruit disease of tomato causing brown circular lesions that expand with target-like concentric rings in warm, humid canopies.",
+    "visible_symptoms": [
+      "Small brown pinpoint spots that expand into circular lesions with faint concentric rings",
+      "Narrow light-green or yellowish border around expanding brown leaf lesions",
+      "Premature yellowing and dropping of lower and inner canopy leaves",
+      "Sunken dark brown pitted lesions on green or ripening tomato fruits"
+    ],
+    "visual_symptoms": [
+      "Small brown pinpoint spots that expand into circular lesions with faint concentric rings",
+      "Narrow light-green or yellowish border around expanding brown leaf lesions",
+      "Premature yellowing and dropping of lower and inner canopy leaves",
+      "Sunken dark brown pitted lesions on green or ripening tomato fruits"
+    ],
+    "favorable_conditions": [
+      "Warm, humid weather and prolonged canopy moisture",
+      "Dense, unpruned tomato foliage with poor air circulation"
+    ],
+    "prevention_measures": [
+      "Space plants widely and stake/prune vines so inner foliage receives light and airflow",
+      "Water at the base in the morning rather than overhead",
+      "Rotate crops away from tomatoes and clear old plant debris after harvest"
+    ],
+    "preventive_measures": [
+      "Space plants widely and stake/prune vines so inner foliage receives light and airflow",
+      "Water at the base in the morning rather than overhead",
+      "Rotate crops away from tomatoes and clear old plant debris after harvest"
+    ],
+    "management_recommendations": [
+      "Prune excess suckers and severely spotted lower leaves when plants are dry to open canopy airflow",
+      "Remove and dispose of affected leaves safely away from healthy beds",
+      "Switch to drip or ground-level irrigation and avoid overcrowding"
+    ],
+    "immediate_actions": [
+      "Prune lower infected leaves and excess inner suckers during dry weather",
+      "Improve airflow around plants and keep leaves dry"
+    ],
+    "organic_control": [
+      "Canopy thinning, sanitation pruning, and clean soil mulching",
+      "Check with local agricultural advisors regarding approved biological control agents"
+    ],
+    "chemical_control": [
+      "Do not guess fungicide brands or dosages",
+      "Consult a local agronomist for approved protectant options if lesions spread toward fruit"
+    ],
+    "when_to_consult_expert": [
+      "If sunken brown spots begin appearing on tomato fruits or lower defoliation accelerates",
+      "Because early Target Spot closely mimics Bacterial Spot and Early Blight, confirm with an expert before treating"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "class_name": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "crop": "Tomato",
+    "disease_name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "condition": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "display_name": "Tomato - Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "is_healthy": false,
+    "severity": "Critical",
+    "pathogen_type": "Virus (Whitefly-transmitted)",
+    "scientific_name": "Begomovirus (Tomato yellow leaf curl virus)",
+    "short_description": "A serious viral disease transmitted by tiny whiteflies that stunts young tomato plants, curls upper leaves upward into cup shapes, and causes blossom drop.",
+    "summary": "A serious viral disease transmitted by tiny whiteflies that stunts young tomato plants, curls upper leaves upward into cup shapes, and causes blossom drop.",
+    "visible_symptoms": [
+      "Pronounced upward curling and cupping of young upper leaf edges",
+      "Yellowing (chlorosis) along leaf margins and between veins on new shoots",
+      "Reduced leaflet size with a thick, leathery, crumpled texture",
+      "Severe plant stunting, bushy stunted top growth, and flower drop with little fruit set"
+    ],
+    "visual_symptoms": [
+      "Pronounced upward curling and cupping of young upper leaf edges",
+      "Yellowing (chlorosis) along leaf margins and between veins on new shoots",
+      "Reduced leaflet size with a thick, leathery, crumpled texture",
+      "Severe plant stunting, bushy stunted top growth, and flower drop with little fruit set"
+    ],
+    "favorable_conditions": [
+      "Warm weather supporting whitefly (Bemisia tabaci) vector populations",
+      "Weedy field borders harboring whiteflies and virus between planting cycles"
+    ],
+    "prevention_measures": [
+      "Plant TYLCV-resistant or tolerant tomato cultivars recommended for your region",
+      "Inspect nursery seedlings carefully before transplanting and protect nurseries with fine insect-exclusion netting",
+      "Keep fields and greenhouse borders free of weeds that shelter whiteflies",
+      "Maintain a host-free break between tomato crops when possible"
+    ],
+    "preventive_measures": [
+      "Plant TYLCV-resistant or tolerant tomato cultivars recommended for your region",
+      "Inspect nursery seedlings carefully before transplanting and protect nurseries with fine insect-exclusion netting",
+      "Keep fields and greenhouse borders free of weeds that shelter whiteflies",
+      "Maintain a host-free break between tomato crops when possible"
+    ],
+    "management_recommendations": [
+      "Note: there is NO chemical cure for an already virus-infected plant",
+      "Bag and remove confirmed severely symptomatic young plants carefully so whiteflies cannot feed on them and carry the virus to healthy neighbors",
+      "Monitor whitefly activity using yellow sticky cards and manage weeds around beds",
+      "Seek local extension advice on safe whitefly vector management to protect unaffected plants"
+    ],
+    "immediate_actions": [
+      "Inspect leaves for tiny whiteflies underneath and isolate/remove severely stunted young plants in sealed bags",
+      "Do not spray fungicides—fungicides do not treat viral infections",
+      "Deploy physical barriers or sticky traps to monitor whiteflies"
+    ],
+    "organic_control": [
+      "Use fine insect-mesh screening in nurseries/greenhouses and yellow sticky traps for monitoring",
+      "Consult a local specialist about biological whitefly predators or approved horticultural oils/soaps"
+    ],
+    "chemical_control": [
+      "No chemical can cure TYLCV once a plant is infected, and improper insecticide use harms pollinators and breeds resistance",
+      "Consult an agricultural extension officer before using any regulated whitefly vector control"
+    ],
+    "when_to_consult_expert": [
+      "Immediately if multiple young transplants show upward leaf cupping and stunting—early lab or field verification saves the remaining crop",
+      "To rule out herbicide drift, physiological leaf roll, or nutrient deficiency before pulling plants"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "class_name": "Tomato__Tomato_mosaic_virus",
+    "crop": "Tomato",
+    "disease_name": "Tomato Mosaic Virus (ToMV)",
+    "condition": "Tomato Mosaic Virus (ToMV)",
+    "display_name": "Tomato - Tomato Mosaic Virus (ToMV)",
+    "is_healthy": false,
+    "severity": "High",
+    "pathogen_type": "Virus",
+    "scientific_name": "Tobamovirus (Tomato mosaic virus)",
+    "short_description": "A durable, contact-transmitted viral disease causing mottled light-and-dark green mosaic patches, leaf distortion, and stunted tomato yields.",
+    "summary": "A durable, contact-transmitted viral disease causing mottled light-and-dark green mosaic patches, leaf distortion, and stunted tomato yields.",
+    "visible_symptoms": [
+      "Alternating light green and dark green mottled mosaic patches on leaves",
+      "Puckered, blistered, or distorted young leaflets",
+      "Narrow, fern-like or shoestring-shaped leaves in severe strains",
+      "Stunted plant vigor and uneven ripening or internal browning inside fruit"
+    ],
+    "visual_symptoms": [
+      "Alternating light green and dark green mottled mosaic patches on leaves",
+      "Puckered, blistered, or distorted young leaflets",
+      "Narrow, fern-like or shoestring-shaped leaves in severe strains",
+      "Stunted plant vigor and uneven ripening or internal browning inside fruit"
+    ],
+    "favorable_conditions": [
+      "Mechanical transmission on hands, pruning knives, stakes, and clothing",
+      "Tobacco products handled before touching susceptible tomato plants",
+      "Virus persisting on contaminated seed coats or dry undecomposed plant debris"
+    ],
+    "prevention_measures": [
+      "Plant tomato varieties bred with ToMV resistance genes",
+      "Use certified virus-free seeds and clean, sanitized seedling trays and stakes",
+      "Wash hands thoroughly with soap and water before handling tomato plants, especially after using any tobacco products",
+      "Rotate crops and remove old root/stem debris cleanly after harvest"
+    ],
+    "preventive_measures": [
+      "Plant tomato varieties bred with ToMV resistance genes",
+      "Use certified virus-free seeds and clean, sanitized seedling trays and stakes",
+      "Wash hands thoroughly with soap and water before handling tomato plants, especially after using any tobacco products",
+      "Rotate crops and remove old root/stem debris cleanly after harvest"
+    ],
+    "management_recommendations": [
+      "Note: there is NO chemical or organic cure for viral infections inside a plant",
+      "Work in healthy rows first and handle suspected plants last to stop contact spread",
+      "Carefully pull and bag confirmed infected plants without brushing against healthy neighbors; do not compost them",
+      "Thoroughly wash hands, gloves, and pruning tools with soap and approved agricultural disinfectant"
+    ],
+    "immediate_actions": [
+      "Stop pruning or touching adjacent plants until hands and tools are thoroughly washed",
+      "Isolate or remove confirmed infected plants in sealed bags and dispose off-site",
+      "Do not spray fungicides or pesticides—they cannot cure plant viruses"
+    ],
+    "organic_control": [
+      "Strict hygiene (soap hand-washing, tool sanitization, removing infected plants) is the primary control",
+      "Do not compost virus-infected vines"
+    ],
+    "chemical_control": [
+      "Plant viruses cannot be cured by pesticides or fungicides; chemical crop sprays are ineffective and not recommended",
+      "Ask an extension officer about safe agricultural disinfectants for sanitizing greenhouse stakes and benches between seasons"
+    ],
+    "when_to_consult_expert": [
+      "Before removing a large number of plants—nutrient imbalances, mite damage, and herbicide injury can mimic viral mottling",
+      "If mosaic symptoms spread down a pruned greenhouse row"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  },
+  "Tomato_healthy": {
+    "class_name": "Tomato_healthy",
+    "crop": "Tomato",
+    "disease_name": "Healthy Leaf",
+    "condition": "Healthy Leaf",
+    "display_name": "Tomato - Healthy Leaf",
+    "is_healthy": true,
+    "severity": "None",
+    "pathogen_type": "None",
+    "scientific_name": "Solanum lycopersicum",
+    "short_description": "The tomato leaf exhibits healthy deep green color, normal serrated edges, and no visible fungal spots, viral mottling, or pest damage.",
+    "summary": "The tomato leaf exhibits healthy deep green color, normal serrated edges, and no visible fungal spots, viral mottling, or pest damage.",
+    "visible_symptoms": [
+      "Uniform deep green compound leaflets with clean serrated edges",
+      "No concentric rings, water-soaked blotches, white mold, or fine stippling",
+      "Healthy leaf shape free of severe cupping or mosaic mottling"
+    ],
+    "visual_symptoms": [
+      "Uniform deep green compound leaflets with clean serrated edges",
+      "No concentric rings, water-soaked blotches, white mold, or fine stippling",
+      "Healthy leaf shape free of severe cupping or mosaic mottling"
+    ],
+    "favorable_conditions": [
+      "Full sunlight, well-drained soil, and consistent drip watering",
+      "Good air circulation through trellising and mulching"
+    ],
+    "prevention_measures": [
+      "Keep soil covered with clean mulch to block soil-borne splash",
+      "Water consistently at the soil base in the morning",
+      "Support vines with cages or trellises and scout lower leaves weekly"
+    ],
+    "preventive_measures": [
+      "Keep soil covered with clean mulch to block soil-borne splash",
+      "Water consistently at the soil base in the morning",
+      "Support vines with cages or trellises and scout lower leaves weekly"
+    ],
+    "management_recommendations": [
+      "No disease management or spraying needed; continue balanced watering and nutrition",
+      "Check undersides of lower leaves regularly during humid or hot dry spells"
+    ],
+    "immediate_actions": [
+      "No disease control needed; continue standard crop care and weekly scouting"
+    ],
+    "organic_control": [
+      "Maintain healthy soil mulch and companion biodiversity to support natural pest control"
+    ],
+    "chemical_control": [
+      "No chemical treatment required"
+    ],
+    "when_to_consult_expert": [
+      "If lower leaves develop spots, yellow halos, curling, or underside mold later in the season",
+      "If blossoms drop excessively or stems wilt"
+    ],
+    "disclaimer": "Disclaimer: This AI image prediction and advisory are preliminary decision-support information only and do not replace professional laboratory or field diagnosis. Always confirm symptoms with a qualified agricultural expert before applying crop protection treatments."
+  }
+}

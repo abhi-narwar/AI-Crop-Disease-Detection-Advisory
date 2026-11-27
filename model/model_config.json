@@ -1,0 +1,89 @@
+{
+  "model_name": "CropDisease_MobileNetV2",
+  "architecture": "MobileNetV2",
+  "weights": "imagenet",
+  "local_weights_path": "model/weights/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5",
+  "input_shape": [224, 224, 3],
+  "include_top": false,
+  "num_classes": 15,
+  "head": {
+    "pooling": "GlobalAveragePooling2D",
+    "use_batch_norm": true,
+    "dropout_1": 0.3,
+    "dense_units": 256,
+    "dense_activation": "relu",
+    "dropout_2": 0.2,
+    "output_activation": "softmax"
+  },
+  "preprocessing": {
+    "function": "mobilenet_v2.preprocess_input",
+    "pixel_range": [-1.0, 1.0]
+  },
+  "dataset": {
+    "train_dir": "dataset/processed/train",
+    "val_dir": "dataset/processed/val",
+    "test_dir": "dataset/processed/test",
+    "class_names_path": "saved_models/class_names.json",
+    "label_mode": "categorical",
+    "batch_size": "auto",
+    "seed": 42,
+    "use_class_weights": true
+  },
+  "training": {
+    "optimizer": "Adam",
+    "loss": "categorical_crossentropy",
+    "metrics": ["accuracy"],
+    "phase1_feature_extraction": {
+      "epochs": 4,
+      "learning_rate": 0.001,
+      "base_trainable": false
+    },
+    "phase2_fine_tuning": {
+      "enabled": true,
+      "conditional": true,
+      "min_phase1_val_acc_to_finetune": 0.70,
+      "max_phase1_val_acc_saturated": 0.995,
+      "epochs": 4,
+      "learning_rate": 0.00005,
+      "fine_tune_at_layer": 100,
+      "freeze_batch_norm": true
+    }
+  },
+  "callbacks": {
+    "model_checkpoint": {
+      "monitor": "val_accuracy",
+      "mode": "max",
+      "save_best_only": true
+    },
+    "early_stopping": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "patience": 2,
+      "restore_best_weights": true
+    },
+    "reduce_lr_on_plateau": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 1,
+      "min_lr_phase1": 0.00001,
+      "min_lr_phase2": 0.000001
+    }
+  },
+  "outputs": {
+    "saved_models_dir": "saved_models",
+    "best_model_filename": "crop_disease_mobilenetv2.h5",
+    "transient_phase_checkpoints_cleaned_after_export": true,
+    "phase1_checkpoint_filename": "phase1_best.h5",
+    "phase2_checkpoint_filename": "phase2_best.h5",
+    "class_names_filename": "class_names.json",
+    "calibration_filename": "ood_calibration.json",
+    "saved_config_filename": "model_config.json",
+    "evaluation_metrics_filename": "evaluation_metrics.json",
+    "training_history_csv": "training_history.csv",
+    "training_history_plot": "training_history.png",
+    "accuracy_plot": "training_accuracy.png",
+    "loss_plot": "training_loss.png",
+    "confusion_matrix_plot": "../evaluation/confusion_matrix_heatmap.png"
+  }
+}
