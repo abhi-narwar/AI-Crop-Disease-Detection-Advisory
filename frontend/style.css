@@ -1126,6 +1126,26 @@ code {
 .report-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.report-action-note {
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--green-50, #F0FDF4);
+  border: 1px solid var(--border-light);
+  color: var(--green-900);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.report-action-note.is-warning {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
 }
 
 /* --------------------------------------------------------------------------
@@ -1743,6 +1763,7 @@ code {
   #supported-crops,
   #about-project,
   .report-actions,
+  .report-action-note,
   .footer {
     display: none !important;
   }

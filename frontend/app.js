@@ -12,6 +12,7 @@ const state = {
   apiBase: window.location.protocol === "file:" ? DEFAULT_DEV_API : "",
   apiBaseResolved: false,
   selectedFile: null,
+  lastPrediction: null,
   isPredicting: false,
   modelReady: false,
   cameraStream: null,
@@ -440,6 +441,8 @@ function hasValidImageExtension(filename) {
 }
 
 function clearPredictionDisplay() {
+  state.lastPrediction = null;
+  setReportActionNote("");
   const resultPlaceholder = byId("result-placeholder");
   const resultContent = byId("result-content");
   const confValEl = byId("result-confidence-val");
@@ -583,6 +586,8 @@ function setupUploadAndCamera() {
   const cameraBtn = byId("btn-camera");
   const snapBtn = byId("btn-snap-photo");
   const closeCamBtn = byId("btn-close-camera");
+  const copyReportBtn = byId("btn-copy-report");
+  const downloadReportBtn = byId("btn-download-report");
   const printBtn = byId("btn-print-report");
 
   if (browseBtn && fileInput) {
@@ -706,9 +711,257 @@ function setupUploadAndCamera() {
     closeCamBtn.addEventListener("click", stopCameraStream);
   }
 
-  if (printBtn) {
-    printBtn.addEventListener("click", () => window.print());
+  if (copyReportBtn) {
+    copyReportBtn.addEventListener("click", copyAdvisoryReport);
   }
+
+  if (downloadReportBtn) {
+    downloadReportBtn.addEventListener("click", downloadAdvisoryReport);
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener("click", handlePrintReport);
+  }
+}
+
+function setReportActionNote(message, isWarning = false) {
+  const noteEl = byId("report-action-note");
+  if (!noteEl) return;
+  if (!message) {
+    noteEl.textContent = "";
+    noteEl.className = "report-action-note hidden";
+    return;
+  }
+  noteEl.textContent = message;
+  noteEl.className = isWarning ? "report-action-note is-warning" : "report-action-note";
+}
+
+function collectAdvisoryPayloadForExport() {
+  const data = state.lastPrediction;
+  if (!data || !data.prediction) return null;
+  const pred = data.prediction || {};
+  const adv = data.advisory || {};
+  const crop = data.crop || pred.crop || adv.crop || "Unknown Crop";
+  const condition =
+    pred.condition ||
+    data.disease ||
+    adv.disease_name ||
+    adv.condition ||
+    pred.display_name ||
+    "Unknown Condition";
+  const confPct = Math.max(
+    0,
+    Math.min(
+      100,
+      Number(
+        data.confidence_percent ??
+          pred.confidence_percent ??
+          (typeof pred.confidence === "number" ? pred.confidence * 100 : 0)
+      )
+    )
+  );
+  const top3 = (Array.isArray(data.top_predictions) ? data.top_predictions.slice(0, 3) : []).map(
+    (item, idx) => {
+      const pct = Math.max(
+        0,
+        Math.min(
+          100,
+          Number(
+            item.confidence_percent ??
+              (typeof item.confidence === "number" ? item.confidence * 100 : 0)
+          )
+        )
+      );
+      const name = item.disease || item.condition || item.display_name || item.class_name;
+      return `${idx + 1}. ${item.crop ? `${item.crop} - ` : ""}${name} (${pct.toFixed(2)}%)`;
+    }
+  );
+  return {
+    crop,
+    condition,
+    scientificName: pred.scientific_name || adv.scientific_name || "",
+    isHealthy: Boolean(pred.is_healthy ?? adv.is_healthy),
+    severity: pred.severity || adv.severity || "Unknown",
+    pathogen: pred.pathogen || adv.pathogen_type || "Plant Leaf",
+    confidencePct: confPct.toFixed(2),
+    reliability: pred.reliability || "",
+    summary: adv.short_description || adv.summary || "",
+    top3,
+    symptoms: adv.visible_symptoms || adv.visual_symptoms || [],
+    management: adv.management_recommendations || adv.immediate_actions || [],
+    organic: adv.organic_control || [],
+    chemical: adv.chemical_control || [],
+    prevention: adv.prevention_measures || adv.preventive_measures || [],
+    consultExpert: adv.when_to_consult_expert || [],
+    disclaimer: [adv.disclaimer || data.disclaimer, adv.confidence_note].filter(Boolean).join(" "),
+    fileName: (state.selectedFile && state.selectedFile.name) || "leaf_sample.jpg",
+    generatedAt: new Date().toLocaleString(),
+  };
+}
+
+function buildAdvisoryPlainText(report) {
+  const sec = (title, items) =>
+    `${title}:\n` + (items.length ? items.map((x) => `  - ${x}`).join("\n") : "  - N/A");
+  return [
+    "AgriCure AI - Crop Disease Advisory Report",
+    `Generated: ${report.generatedAt}`,
+    `Uploaded Image: ${report.fileName}`,
+    `Crop: ${report.crop} | Condition: ${report.condition}${report.scientificName ? ` (${report.scientificName})` : ""}`,
+    `Status: ${report.isHealthy ? "Healthy" : "Diseased"} | Severity: ${report.severity} | Pathogen: ${report.pathogen}`,
+    `Confidence: ${report.confidencePct}%${report.reliability ? ` (${report.reliability})` : ""}`,
+    `Top 3 Candidates: ${report.top3.join(" | ")}`,
+    report.summary ? `\nSummary: ${report.summary}` : "",
+    `\n${sec("Disease Symptoms", report.symptoms)}`,
+    `\n${sec("Disease Advisory & Management", report.management)}`,
+    `\n${sec("Non-Chemical & Biological Options", report.organic)}`,
+    `\n${sec("Safe Crop Protection Guidance", report.chemical)}`,
+    `\n${sec("Prevention Recommendations", report.prevention)}`,
+    `\n${sec("When to Consult an Agricultural Expert", report.consultExpert)}`,
+    `\nPreliminary Prediction Disclaimer: ${report.disclaimer}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function buildAdvisoryHtmlDocument(report) {
+  const listHtml = (items) =>
+    items.length
+      ? `<ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+      : "<p>No additional notes.</p>";
+  const previewImg = byId("preview-image");
+  const imgSrc =
+    previewImg && previewImg.src && previewImg.src.startsWith("data:image/")
+      ? `<img src="${escapeHtml(previewImg.src)}" alt="Leaf sample" style="max-width:220px;border-radius:8px;border:1px solid #d1e7d6;margin-top:8px;" />`
+      : "";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AgriCure AI Advisory Report - ${escapeHtml(report.crop)} ${escapeHtml(report.condition)}</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1b2e21; margin: 28px; line-height: 1.5; }
+  .header { border-bottom: 2px solid #15803d; padding-bottom: 12px; margin-bottom: 18px; }
+  .title { color: #14532d; margin: 0; font-size: 22px; }
+  .meta { color: #4b6354; font-size: 13px; margin-top: 4px; }
+  .box { border: 1px solid #d1e7d6; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; background: #fbfefc; }
+  .box h3 { margin: 0 0 8px; color: #14532d; font-size: 15px; }
+  .warn { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">AgriCure AI - Crop Disease Detection &amp; Advisory Report</h1>
+    <div class="meta">Generated: ${escapeHtml(report.generatedAt)} | Sample: ${escapeHtml(report.fileName)}</div>
+  </div>
+  <div class="box">
+    <h3>Diagnosis Summary</h3>
+    <p><strong>Crop:</strong> ${escapeHtml(report.crop)} | <strong>Condition:</strong> ${escapeHtml(report.condition)}${report.scientificName ? ` (<em>${escapeHtml(report.scientificName)}</em>)` : ""}</p>
+    <p><strong>Status:</strong> ${report.isHealthy ? "Healthy" : "Diseased"} | <strong>Severity:</strong> ${escapeHtml(report.severity)} | <strong>Pathogen:</strong> ${escapeHtml(report.pathogen)}</p>
+    <p><strong>Calibrated Confidence:</strong> ${escapeHtml(report.confidencePct)}% ${report.reliability ? `(${escapeHtml(report.reliability)})` : ""}</p>
+    <p><strong>Top 3 Predictions:</strong> ${escapeHtml(report.top3.join(" | "))}</p>
+    ${report.summary ? `<p>${escapeHtml(report.summary)}</p>` : ""}
+    ${imgSrc}
+  </div>
+  <div class="box"><h3>Disease Symptoms</h3>${listHtml(report.symptoms)}</div>
+  <div class="box"><h3>Disease Advisory &amp; Management</h3>${listHtml(report.management)}</div>
+  <div class="box"><h3>Non-Chemical &amp; Biological Options</h3>${listHtml(report.organic)}</div>
+  <div class="box"><h3>Safe Crop Protection Guidance</h3>${listHtml(report.chemical)}</div>
+  <div class="box"><h3>Prevention Recommendations</h3>${listHtml(report.prevention)}</div>
+  <div class="box"><h3>When to Consult an Agricultural Expert</h3>${listHtml(report.consultExpert)}</div>
+  <div class="box warn"><strong>Preliminary Prediction Disclaimer:</strong> ${escapeHtml(report.disclaimer)}</div>
+</body>
+</html>`;
+}
+
+function downloadAdvisoryReport() {
+  const report = collectAdvisoryPayloadForExport();
+  if (!report) {
+    setReportActionNote("Run Predict Disease on a leaf image first to save a report.", true);
+    return false;
+  }
+  const safeSlug = `${report.crop}_${report.condition}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  const fileName = `AgriCure_Report_${safeSlug || "advisory"}.html`;
+  const html = buildAdvisoryHtmlDocument(report);
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  setReportActionNote(`Saved HTML report (${fileName}). Open it in Chrome/Edge to print or save as PDF.`);
+  return true;
+}
+
+async function copyAdvisoryReport() {
+  const report = collectAdvisoryPayloadForExport();
+  if (!report) {
+    setReportActionNote("Run Predict Disease on a leaf image first to copy a report.", true);
+    return;
+  }
+  const text = buildAdvisoryPlainText(report);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
+    setReportActionNote("Copied complete disease advisory report to clipboard.");
+  } catch (_) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      setReportActionNote(
+        ok ? "Copied complete disease advisory report to clipboard." : "Could not access clipboard in this preview.",
+        !ok
+      );
+    } catch (e) {
+      setReportActionNote(`Copy failed: ${e.message}`, true);
+    }
+  }
+}
+
+function handlePrintReport() {
+  const report = collectAdvisoryPayloadForExport();
+  if (!report) {
+    setReportActionNote("Run Predict Disease on a leaf image first to print or save a report.", true);
+    return;
+  }
+  let printTriggered = false;
+  const onBeforePrint = () => {
+    printTriggered = true;
+  };
+  window.addEventListener("beforeprint", onBeforePrint, { once: true });
+  try {
+    window.print();
+  } catch (_) {
+    printTriggered = false;
+  }
+  setTimeout(() => {
+    window.removeEventListener("beforeprint", onBeforePrint);
+    if (!printTriggered) {
+      downloadAdvisoryReport();
+      setReportActionNote(
+        "VS Code Simple Browser blocks native print dialogs (window.print). Downloaded an HTML report instead — or open http://127.0.0.1:8000 in Chrome/Edge to Print / Save PDF.",
+        true
+      );
+    }
+  }, 150);
 }
 
 // ---------------------------------------------------------------------------
@@ -773,6 +1026,8 @@ async function runPrediction() {
 }
 
 function renderPredictionResult(data) {
+  state.lastPrediction = data;
+  setReportActionNote("");
   const placeholder = byId("result-placeholder");
   const content = byId("result-content");
   if (placeholder) placeholder.classList.add("hidden");
