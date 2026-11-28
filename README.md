@@ -103,14 +103,8 @@ AI-Crop-Disease-Detection-Advisory/
 
 ### 1. Run the Web App (`FastAPI` + UI)
 
-Using the one-click Windows launcher in VS Code terminal (`PowerShell`):
 
-```powershell
-cd D:\AI-Crop-Disease-Detection-Advisory
-.\run_project.bat
-```
-
-Or launch directly with Anaconda `myenv` Python:
+launch directly with Anaconda `myenv` Python:
 
 ```powershell
 D:\Anaconda\envs\myenv\python.exe -B -m backend.main
@@ -122,37 +116,4 @@ Then open:
 
 ---
 
-## Validation, Evaluation & Testing Commands
 
-```powershell
-# 1. Verify dataset splits, image integrity & cross-split leak checks (read-only)
-D:\Anaconda\envs\myenv\python.exe -B dataset/split_dataset.py --verify-only
-
-# 2. Verify 15-class advisory JSON & MobileNetV2 class alignment
-D:\Anaconda\envs\myenv\python.exe -B backend/disease_advisory.py
-
-# 3. Verify training pipeline config & tf.data wiring without overwriting .h5 weights
-D:\Anaconda\envs\myenv\python.exe -B model/train.py --dry-run
-
-# 4. Verify validation calibration (T=1.193) & 0/3091 leaf false-reject test rate
-D:\Anaconda\envs\myenv\python.exe -B model/calibrate.py --verify-test
-
-# 5. Re-run full 3,091-image test evaluation (exports evaluation/ & docs/MODEL_EVALUATION_REPORT.md)
-D:\Anaconda\envs\myenv\python.exe -B model/evaluate.py
-
-# 6. Run all 12 automated API, preprocessing & selfie/OOD integration tests
-D:\Anaconda\envs\myenv\python.exe -B -m unittest tests/test_api.py -v
-```
-
----
-
-## Documentation (`docs/`)
-
-- [PROJECT_REPORT.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/PROJECT_REPORT.md) — Complete Final-Year B.Tech Project Report
-- [MODEL_EVALUATION_REPORT.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/MODEL_EVALUATION_REPORT.md) — Held-out `3,091`-image evaluation, per-class metrics & misclassification analysis
-- [FINAL_PROJECT_STATUS.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/FINAL_PROJECT_STATUS.md) — Verified project milestone & integration summary
-- [PROJECT_ARCHITECTURE.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/PROJECT_ARCHITECTURE.md) — System architecture & prediction sequence diagrams
-- [DEMO_GUIDE.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/DEMO_GUIDE.md) — Live presentation demonstration walkthrough
-- [PRESENTATION_CONTENT.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/PRESENTATION_CONTENT.md) — 12-slide presentation script & speaker notes
-- [VIVA_QUESTIONS.md](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/VIVA_QUESTIONS.md) — 40+ B.Tech viva questions & technical answers
-- [AgriCure_Project_Presentation.pptx](file:///D:/AI-Crop-Disease-Detection-Advisory/docs/AgriCure_Project_Presentation.pptx) — 12-slide project PowerPoint deck
