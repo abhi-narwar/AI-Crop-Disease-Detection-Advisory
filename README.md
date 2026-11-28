@@ -25,8 +25,7 @@ AI-Crop-Disease-Detection-Advisory/
 ├── .gitignore                        # Excludes dataset/raw/, dataset/processed/, __pycache__/, checkpoints
 ├── README.md                         # Project documentation, setup & VS Code launch instructions
 ├── requirements.txt                  # Python runtime & ML dependencies
-├── run_project.bat                   # One-click Windows / VS Code launcher for FastAPI + UI
-│
+|                
 ├── backend/                          # FastAPI REST API, image validation, OOD filter & advisory engine
 │   ├── __init__.py
 │   ├── advisory.json                 # 15-class safety-first agronomic knowledge base
@@ -47,16 +46,7 @@ AI-Crop-Disease-Detection-Advisory/
 │   ├── processed/                    # (Gitignored) Clean 20,624 images in train/, val/, test/
 │   └── splits/                       # Reproducible CSV manifests (train.csv, val.csv, test.csv, split_summary.csv)
 │
-├── docs/                             # B.Tech presentation deck, project reports, architecture & viva prep
-│   ├── AgriCure_Project_Presentation.pptx
-│   ├── DEMO_GUIDE.md
-│   ├── FINAL_PROJECT_STATUS.md
-│   ├── MODEL_EVALUATION_REPORT.md    # Auto-generated 3,091-image evaluation & error analysis report
-│   ├── PRESENTATION_CONTENT.md
-│   ├── PROJECT_ARCHITECTURE.md
-│   ├── PROJECT_REPORT.md
-│   └── VIVA_QUESTIONS.md
-│
+|
 ├── evaluation/                       # Held-out test charts, confusion matrix & prediction CSVs (from evaluate.py)
 │   ├── confusion_matrix.csv
 │   ├── confusion_matrix_heatmap.png
@@ -115,5 +105,4 @@ Then open:
 - **Swagger API Docs:** `http://127.0.0.1:8000/docs`
 
 ---
-
 
