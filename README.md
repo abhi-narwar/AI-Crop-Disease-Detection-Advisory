@@ -288,14 +288,7 @@ pip install -r requirements.txt
 
 ### 2. Launch the Web App & API Server
 
-```bash
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-
-Or run the module directly:
-
-```bash
-python -m backend.main
+D:\Anaconda\envs\myenv\python.exe -m backend.main
 ```
 
 Then open in your browser:
