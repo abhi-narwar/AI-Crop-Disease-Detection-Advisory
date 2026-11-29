@@ -236,13 +236,7 @@ pip install -r requirements.txt
 
 ### 2. Launch the Web App & API Server
 
-**Recommended on Windows** — use the provided launcher (`run_project.bat`), which automatically selects `.venv`, `venv`, `D:\Anaconda\envs\myenv\python.exe`, or a valid non-WindowsApps `python` with `fastapi`, `uvicorn`, and `tensorflow` installed:
-
-```bat
-run_project.bat
-```
-
-Or launch directly with the configured environment's Python:
+launch directly with the configured environment's Python:
 
 ```powershell
 # Windows (Anaconda myenv):
