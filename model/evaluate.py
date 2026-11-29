@@ -692,6 +692,7 @@ def run_evaluation(
     chart_files = generate_evaluation_visuals(results, eval_dir, saved_cm_png)
 
     report_md = render_evaluation_report_md(results)
+    report_md_path.parent.mkdir(parents=True, exist_ok=True)
     report_md_path.write_text(report_md, encoding="utf-8")
 
     print("=" * 72)

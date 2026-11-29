@@ -9,6 +9,7 @@ import io
 import json
 import logging
 import os
+import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -340,7 +341,17 @@ class CropDiseaseService:
 
         try:
             import tensorflow as tf
+        except Exception as tf_exc:
+            self._model = None
+            self._model_error = (
+                f"TensorFlow failed to import in Python ({sys.executable}): {tf_exc}. "
+                "Run with the environment containing TensorFlow (e.g., D:\\Anaconda\\envs\\myenv\\python.exe "
+                "or run_project.bat) and verify user site-packages / system memory are available."
+            )
+            logger.error(self._model_error, exc_info=True)
+            return False
 
+        try:
             t0 = time.time()
             logger.info("Loading MobileNetV2 model from %s...", MODEL_PATH)
             loaded = tf.keras.models.load_model(str(MODEL_PATH), compile=False)
@@ -377,7 +388,7 @@ class CropDiseaseService:
             return True
         except Exception as exc:
             self._model = None
-            self._model_error = f"Failed to load model from {MODEL_PATH.name}: {exc}"
+            self._model_error = f"Failed to load model from {MODEL_PATH.name} (TF {tf.__version__}): {exc}"
             logger.error(self._model_error, exc_info=True)
             return False
 

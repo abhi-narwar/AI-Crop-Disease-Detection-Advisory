@@ -70,7 +70,11 @@ logger = logging.getLogger("CropDiseaseAPI")
 async def lifespan(app: FastAPI):
     """Loads the trained MobileNetV2 model and metadata once at FastAPI startup."""
     service = get_service()
-    service.try_load_model()
+    if not service.try_load_model():
+        logger.warning(
+            "Startup completed in degraded mode (model not loaded): %s",
+            service.get_status()["model_error"],
+        )
     yield
 
 
@@ -308,9 +312,10 @@ async def get_dataset_stats():
 if __name__ == "__main__":
     import uvicorn
 
-    print("=" * 65)
-    print(" Starting AI Crop Disease Detection & Advisory API")
-    print(" Web UI      : http://127.0.0.1:8000")
-    print(" Swagger Docs: http://127.0.0.1:8000/docs")
-    print("=" * 65)
+    print("=" * 65, flush=True)
+    print(" Starting AI Crop Disease Detection & Advisory API", flush=True)
+    print(" Loading TensorFlow & MobileNetV2 (~15-25s on CPU)...", flush=True)
+    print(" Web UI      : http://127.0.0.1:8000", flush=True)
+    print(" Swagger Docs: http://127.0.0.1:8000/docs", flush=True)
+    print("=" * 65, flush=True)
     uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=False)
